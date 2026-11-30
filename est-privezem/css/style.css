@@ -1179,3 +1179,21 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 @media (min-width:1025px){.cat.c-greens{order:1}.cat.c-roots{order:2}}
 @media (min-width:721px) and (max-width:1024px){.cat .cat-img{width:auto;height:64%;right:18px;bottom:18px}.cat.big .cat-img{width:auto;height:86%;right:28px}.cat.wide .cat-img{height:76%}}
 @media (max-width:720px){.cat .cat-img{width:44%;right:12px;bottom:12px}.cat.big .cat-img{width:46%}.cat.wide .cat-img{height:78%;right:14px}}
+
+/* ===== v16: «Когда до рынка не дойти» — спокойнее полоски, больше воздуха; кнопка «Смотреть всё местное» по низу карточек ===== */
+@media (max-width:399px){br.b4{display:none}}
+.sit2 .it:nth-child(n){border-bottom-width:1.5px;border-bottom-color:#D6DACB}
+.sec-sit .sec-head{margin-bottom:clamp(40px,5.5vw,76px)}
+.sec-sit .sit-note{margin-top:clamp(48px,6vw,80px)}
+@media (max-width:860px){
+  .sit2 .it:nth-child(n){padding:44px 0}
+  .sit2 .it:nth-child(1){padding-top:0}
+  .sit2 .it:last-child:nth-child(n){padding-bottom:0}
+}
+@media (max-width:720px){
+  .sit2 .it:nth-child(n){padding:36px 0}
+  .sit2 .it:nth-child(1){padding-top:0}
+  .sit2 .it:last-child:nth-child(n){padding-bottom:0}
+}
+@media (min-width:861px){.local-text .btn{margin-top:auto}}
+.nw{white-space:nowrap}
