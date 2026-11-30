@@ -1142,3 +1142,26 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
   .sec-more{padding-top:40px}
   .pp-more{gap:40px}
 }
+
+/* =====================================================================
+   v13 — крестик очистки поиска
+   ===================================================================== */
+.search input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search input{min-width:0;flex:1}
+.q-clear{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:var(--green);font-size:18px;cursor:pointer;transition:background .2s}
+.q-clear:hover{background:#D6D8A8}
+.q-clear[hidden]{display:none}
+
+/* =====================================================================
+   v14 — первый экран на телефоне: своя вертикальная картинка (hero-m.jpg)
+   Переход только вертикальный: молочный верх → сочный низ. Картинка целиком
+   по ширине (овощи мельче, их больше), заходит под первую плашку до середины.
+   Картинка чуть шире экрана и прижата влево — край полотенца справа уходит за экран.
+   ===================================================================== */
+@media (max-width:720px){
+  .hero-bg{inset:auto auto 0 0;width:118%;max-width:none;height:auto;object-fit:fill;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,#000 52%,#000 90%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,#000 52%,#000 90%,transparent 100%)}
+  .hero-main{padding-bottom:max(200px,calc(105vw - 170px))}
+  .hero-facts{margin-top:-72px}
+}

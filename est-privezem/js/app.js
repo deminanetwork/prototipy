@@ -148,5 +148,17 @@
     zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: function () { cart = {}; save('ep_cart', cart); refresh(); }, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
 
   header(); footer();
-  document.addEventListener('DOMContentLoaded', function () { if (window.init) window.init(); refresh(); reveal(); });
+  /* ---------- крестик в строке поиска: быстро стереть запрос ---------- */
+  function searchClear() {
+    document.querySelectorAll('.search input[type="search"]').forEach(function (inp) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'q-clear'; b.setAttribute('aria-label', 'Очистить поиск'); b.innerHTML = '<i class="ti ti-x"></i>';
+      inp.insertAdjacentElement('afterend', b);
+      function sync() { b.hidden = !inp.value; }
+      inp.addEventListener('input', sync); sync();
+      b.addEventListener('click', function () { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { if (window.init) window.init(); searchClear(); refresh(); reveal(); });
 })();
