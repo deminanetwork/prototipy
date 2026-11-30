@@ -29,7 +29,12 @@
   var ICO_ID = [[/^pomidor/, 'cherry'], [/^perec|^baklazhan/, 'pepper'], [/^kabachok|^tykva|^dynya/, 'melon'], [/^chesnok|^luk-(yalta|krasny|repchaty)/, 'seedling'],
     [/^limon|^laim/, 'lemon'], [/^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel|^ukrop|^petrushka|^kinza|^rukkola|^shpinat|^lavrovy/, 'plant-2'], [/^shampinony|^veshenka/, 'mushroom']];
   function icoOf(p) { for (var i = 0; i < ICO_ID.length; i++) if (ICO_ID[i][0].test(p.id)) return ICO_ID[i][1]; return ICO_CAT[p.cat] || 'basket'; }
-  function pic(p, cls) { return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>'; }
+  // Настоящие фото товаров: img/t/<id>.jpg (квадрат 800 px). У кого фото нет — значок-заглушка.
+  var PHOTO = { 'vinograd-avatar': 1, 'vinograd-kishmish': 1, 'vinograd-muskat': 1, 'golubika': 1, 'sliva': 1, 'hurma-korolek': 1, 'hurma-fakel': 1 };
+  function pic(p, cls) {
+    if (PHOTO[p.id]) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="img/t/' + p.id + '.jpg" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
+    return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>';
+  }
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
 
   function totals() {

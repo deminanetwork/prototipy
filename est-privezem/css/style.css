@@ -1197,3 +1197,8 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 }
 @media (min-width:861px){.local-text .btn{margin-top:auto}}
 .nw{white-space:nowrap}
+
+/* v17 — настоящие фото товаров */
+.ph-ico.ph-photo{display:block;background:var(--sage-soft);overflow:hidden}
+.ph-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+.card:hover .ph-photo img,.mini:hover .ph-photo img{transform:scale(1.04)}
