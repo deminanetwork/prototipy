@@ -11,18 +11,23 @@
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return mem[k] || d; } }
   function save(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var cart = load('ep_cart', {});
+  /* убираем из корзины товары, которых больше нет в ассортименте */
+  Object.keys(cart).forEach(function (k) { if (!byId[k.split('|')[0]]) delete cart[k]; });
   var zone = load('ep_zone', 'jub');
 
   /* ключ строки корзины: id или id|номер сорта */
   function keyOf(id, v) { return v == null ? id : id + '|' + v; }
   function parseKey(k) { var a = k.split('|'); return { p: byId[a[0]], v: a[1] == null ? null : +a[1] }; }
-  function fmtQty(p, q) { return p.unit === 'kg' ? String(q).replace('.', ',') + ' кг' : q + ' шт'; }
+  /* единицы: кг, шт, пучок, упаковка */
+  var U_SHORT = { 'шт': 'шт', 'пучок': 'пуч.', 'уп': 'уп.' }, U_ONE = { 'шт': 'шт', 'пучок': 'пучок', 'уп': 'уп.' };
+  function fmtQty(p, q) { return p.unit === 'kg' ? String(q).replace('.', ',') + ' кг' : q + ' ' + U_SHORT[p.u || 'шт']; }
+  function oneLbl(p) { return p.unit === 'kg' ? '1 кг' : '1 ' + U_ONE[p.u || 'шт']; }
   function rub(n) { return Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'; }
-  function unitLbl(p) { return p.unit === 'kg' ? '/кг' : '/шт'; }
+  function unitLbl(p) { return p.unit === 'kg' ? '/кг' : '/' + U_ONE[p.u || 'шт']; }
   /* временная заглушка вместо фото: значок на плашке цвета раздела */
   var ICO_CAT = { fruits: 'apple', citrus: 'lemon-2', grapes: 'cherry', veg: 'salad', roots: 'carrot', greens: 'leaf' };
-  var ICO_ID = [[/^pomidor|^cherri/, 'cherry'], [/^perec|^baklazhan/, 'pepper'], [/^kabachok|^tykva/, 'melon'], [/^chesnok|^luk-(repch|krasny|krym)/, 'seedling'],
-    [/^limon|^laim/, 'lemon'], [/^aisberg|^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel/, 'plant-2']];
+  var ICO_ID = [[/^pomidor/, 'cherry'], [/^perec|^baklazhan/, 'pepper'], [/^kabachok|^tykva|^dynya/, 'melon'], [/^chesnok|^luk-(yalta|krasny|repchaty)/, 'seedling'],
+    [/^limon|^laim/, 'lemon'], [/^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel|^ukrop|^petrushka|^kinza|^rukkola|^shpinat|^lavrovy/, 'plant-2'], [/^shampinony|^veshenka/, 'mushroom']];
   function icoOf(p) { for (var i = 0; i < ICO_ID.length; i++) if (ICO_ID[i][0].test(p.id)) return ICO_ID[i][1]; return ICO_CAT[p.cat] || 'basket'; }
   function pic(p, cls) { return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>'; }
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
@@ -110,7 +115,7 @@
     var id = el.dataset.buy, p = byId[id], v = el.dataset.v === undefined || el.dataset.v === '' ? null : +el.dataset.v, k = keyOf(id, v), q = cart[k];
     el.innerHTML = q
       ? '<div class="step' + (el.dataset.light ? ' light' : '') + '"><button aria-label="Меньше" data-inc="-1"><i class="ti ti-minus"></i></button><output>' + fmtQty(p, q) + '</output><button aria-label="Больше" data-inc="1"><i class="ti ti-plus"></i></button></div>'
-      : '<button class="add" data-add><i class="ti ti-plus"></i>' + (p.unit === 'kg' ? '1 кг' : '1 шт') + '</button>';
+      : '<button class="add" data-add><i class="ti ti-plus"></i>' + oneLbl(p) + '</button>';
   }
   document.addEventListener('click', function (e) {
     var w = e.target.closest('[data-buy]'); if (!w) return;
@@ -144,7 +149,7 @@
   }
 
   window.EP = { S: S, byId: byId, catName: catName, cart: function () { return cart; }, totals: totals, setQty: setQty, inc: inc, add: add, keyOf: keyOf, parseKey: parseKey,
-    fmtQty: fmtQty, pic: pic, rub: rub, unitLbl: unitLbl, lineName: lineName, card: card, renderBuy: renderBuy, toast: toast, refresh: refresh, T: T, ZONES: ZONES, FREE_FROM: FREE_FROM,
+    fmtQty: fmtQty, oneLbl: oneLbl, pic: pic, rub: rub, unitLbl: unitLbl, lineName: lineName, card: card, renderBuy: renderBuy, toast: toast, refresh: refresh, T: T, ZONES: ZONES, FREE_FROM: FREE_FROM,
     zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: function () { cart = {}; save('ep_cart', cart); refresh(); }, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
 
   header(); footer();

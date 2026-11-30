@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body data-page="catalog">
 <main class="wrap">
@@ -21,26 +21,28 @@
   </section>
 </main>
 <script src="js/typo.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/app.js?v=10"></script>
 <script>
 window.init = function () {
   var E = EP, id = new URLSearchParams(location.search).get('id'), p = E.byId[id] || E.S.products[0];
   var v = p.variants ? 0 : null, isKg = p.unit === 'kg', qty = 1;
-  document.title = p.name + (p.sub && p.sub.indexOf('пуч') < 0 ? ' (' + p.sub + ')' : '') + ' — есть привезём';
+  document.title = p.name + (p.origin ? ' (' + p.origin + ')' : '') + ' — есть привезём';
   document.getElementById('crumbs').innerHTML = '<a href="index.html">Главная</a><span><a href="catalog.html?cat=' + p.cat + '">' + E.catName[p.cat] + '</a></span><span>' + p.name + '</span>';
   document.getElementById('more').href = 'catalog.html?cat=' + p.cat;
   var presets = isKg ? [1, 1.5, 2, 3] : [1, 2, 3, 5];
   var badges = (p.local ? '<span class="badge badge-local"><i class="ti ti-plant-2"></i>Местное</span>' : '') + (p.tag ? '<span class="badge badge-tag">' + p.tag + '</span>' : '');
-  var origin = p.local ? 'Фермеры Саратовской области' : (p.sub && p.sub.indexOf('пуч') < 0 ? p.sub : '—');
+  var origin = p.origin || '—';
+  var per = { 'шт': 'штуку', 'пучок': 'пучок', 'уп': 'упаковку' }[p.u || 'шт'] + (p.pack ? ' ' + p.pack : '');
+  var sold = { 'шт': 'поштучно', 'пучок': 'пучками', 'уп': 'упаковками' }[p.u || 'шт'];
   document.getElementById('pp').innerHTML =
     '<div class="pp-pic">' + E.pic(p) + '<span class="badges">' + badges + '</span></div>' +
     '<div class="pp-info">' +
       '<div><span class="kicker">' + E.catName[p.cat] + '</span><h1 class="h2" style="margin-top:12px">' + E.T(p.name) + '</h1>' + (p.sub ? '<p class="lead" style="margin-top:8px">' + E.T(p.sub) + '</p>' : '') + '</div>' +
       (p.variants ? '<div><div class="vars" role="group" aria-label="Сорт">' + p.variants.map(function (x, i) { return '<button class="var' + (i ? '' : ' on') + '" data-v="' + i + '" aria-pressed="' + !i + '">' + x + '</button>'; }).join('') + '</div><span class="need" style="margin-top:10px">Нужно от вас: названия сортов</span></div>' : '') +
-      '<div class="pp-price"><span class="price">' + p.price + '&nbsp;₽<small>' + E.unitLbl(p) + '</small></span><span style="color:var(--muted);font-size:15px">' + (isKg ? 'взвешиваем точно, шаг 0,5 кг' : 'цена за ' + (p.sub.indexOf('пуч') === 0 ? 'пучок' : 'штуку')) + '</span></div>' +
+      '<div class="pp-price"><span class="price">' + p.price + '&nbsp;₽<small>' + E.unitLbl(p) + '</small></span><span style="color:var(--muted);font-size:15px">' + (isKg ? 'взвешиваем точно, шаг 0,5 кг' : 'цена за ' + per) + '</span></div>' +
       '<div class="buy-box">' +
-        '<div class="qty-row"><div class="qty-presets" id="presets">' + presets.map(function (x) { return '<button data-q="' + x + '">' + String(x).replace('.', ',') + (isKg ? ' кг' : ' шт') + '</button>'; }).join('') + '</div>' +
+        '<div class="qty-row"><div class="qty-presets" id="presets">' + presets.map(function (x) { return '<button data-q="' + x + '">' + (isKg ? String(x).replace('.', ',') + ' кг' : E.fmtQty(p, x)) + '</button>'; }).join('') + '</div>' +
         '<div class="step light"><button aria-label="Меньше" id="minus"><i class="ti ti-minus"></i></button><output id="qv"></output><button aria-label="Больше" id="plus"><i class="ti ti-plus"></i></button></div></div>' +
         '<div class="sum-line"><span>Сумма</span><b id="sum"></b></div>' +
         '<button class="btn btn-terra" id="buy" style="width:100%"></button>' +
@@ -48,13 +50,13 @@ window.init = function () {
       '</div>' +
       '<dl class="props">' +
         '<div><dt>Откуда</dt><dd>' + origin + '</dd></div>' +
-        '<div><dt>Продаём</dt><dd>' + (isKg ? 'на вес, от 0,5 кг' : 'поштучно') + '</dd></div>' +
+        '<div><dt>Продаём</dt><dd>' + (isKg ? 'на вес, от 1 кг, шаг 0,5 кг' : sold) + '</dd></div>' +
         '<div><dt>Доставка</dt><dd>сегодня, в выбранный интервал</dd></div>' +
       '</dl>' +
       '<div class="note"><i class="ti ti-hand-finger"></i><span>' + E.T('Выбираем как для себя: спелое, без вмятин и подгнивших мест. Проверьте заказ при курьере — если что-то не понравится, не берите и не платите.') + '</span></div>' +
       (isKg ? '' : '') +
     '</div>';
-  var mn = isKg ? .5 : 1, stp = isKg ? .5 : 1;
+  var mn = 1, stp = isKg ? .5 : 1;
   function k() { return E.keyOf(p.id, v); }
   function draw() {
     document.getElementById('qv').textContent = E.fmtQty(p, qty);
