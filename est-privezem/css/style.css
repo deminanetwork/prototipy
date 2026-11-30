@@ -1165,3 +1165,17 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
   .hero-main{padding-bottom:max(200px,calc(105vw - 170px))}
   .hero-facts{margin-top:-72px}
 }
+
+/* ===== v15: кружки-картинки в плашках каталога ===== */
+.cat .cat-img{position:absolute;right:20px;bottom:20px;width:46%;height:auto;aspect-ratio:1;object-fit:contain;box-shadow:none;border-radius:50%;transition:transform .4s ease-out;pointer-events:none}
+.cat.big .cat-img{width:58%;right:6%;bottom:auto;top:50%;transform:translateY(-46%)}
+.cat.wide .cat-img{width:auto;height:76%;right:24px;bottom:50%;transform:translateY(50%)}
+.cat:hover .cat-img{transform:scale(1.05) rotate(-4deg)}
+.cat.big:hover .cat-img{transform:translateY(-46%) scale(1.04) rotate(-3deg)}
+.cat.wide:hover .cat-img{transform:translateY(50%) scale(1.05) rotate(-4deg)}
+.cat.c5{background:var(--olive)}
+.cat.c-roots{background:#EEDDD2}
+.cat.c5 .go,.cat.c-roots .go{background:var(--white)}
+@media (min-width:1025px){.cat.c-greens{order:1}.cat.c-roots{order:2}}
+@media (min-width:721px) and (max-width:1024px){.cat .cat-img{width:auto;height:64%;right:18px;bottom:18px}.cat.big .cat-img{width:auto;height:86%;right:28px}.cat.wide .cat-img{height:76%}}
+@media (max-width:720px){.cat .cat-img{width:44%;right:12px;bottom:12px}.cat.big .cat-img{width:46%}.cat.wide .cat-img{height:78%;right:14px}}
