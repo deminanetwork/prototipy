@@ -1226,3 +1226,8 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 }
 @media (min-width:421px) and (max-width:480px){.cat{padding:18px}.cat .h3{font-size:17px}}
 @media (max-width:370px){.cat.c-citrus,.cat.c-grapes{padding:12px}.cat.c-citrus .h3,.cat.c-grapes .h3{font-size:15px}}
+/* v20 — блок «Местный урожай» на компьютере: верхнее и нижнее поле ×1.5 */
+@media (min-width:861px){.local-wrap{padding-top:clamp(42px,6vw,84px);padding-bottom:clamp(42px,6vw,84px)}}
+@media (min-width:861px){.local-text ul{margin-bottom:12px}}
+/* перенос в пункте «Картофель…» только там, где строка помещается целиком */
+@media (max-width:420px),(min-width:861px) and (max-width:1023px){.local-text li br{display:none}}
