@@ -32,7 +32,7 @@
   // Настоящие фото товаров: img/t/<id>.jpg (квадрат 800 px). У кого фото нет — значок-заглушка.
   var PHOTO = { 'vinograd-avatar': 1, 'vinograd-kishmish': 1, 'vinograd-muskat': 1, 'vinograd-taifi': 1, 'golubika': 1, 'sliva': 1, 'hurma-korolek': 1, 'hurma-fakel': 1, 'aiva': 1, 'apelsin-turciya': 1, 'daikon': 1, 'granat-azer': 1, 'granat-bez-kostochki': 1, 'granat-siriya': 1, 'greipfrut': 1, 'grusha-konferens': 1, 'grusha-krasnodar': 1, 'inzhir': 1, 'kabachok': 1, 'kivi': 1, 'luk-krasny': 1, 'mandarin': 1, 'mandarin-mini-baby': 1, 'perec-kras': 1, 'pomelo': 1, 'pomidor-flamingo': 1, 'pomidor-roza': 1, 'redis': 1, 'selderei': 1 };
   function pic(p, cls) {
-    if (PHOTO[p.id]) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="img/t/' + p.id + '.jpg" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
+    if (PHOTO[p.id]) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="img/t/' + p.id + '.jpg?v=2" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
     return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>';
   }
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
