@@ -1231,3 +1231,9 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 @media (min-width:861px){.local-text ul{margin-bottom:12px}}
 /* перенос в пункте «Картофель…» только там, где строка помещается целиком */
 @media (max-width:420px),(min-width:861px) and (max-width:1023px){.local-text li br{display:none}}
+/* v21 — «О нас» на компьютере: верхнее и нижнее поле как у «Местного урожая» */
+@media (min-width:1025px){.about{min-height:0;padding-top:clamp(42px,6vw,84px);padding-bottom:clamp(42px,6vw,84px)}.about-img{height:calc(100% - 9px);object-fit:cover;object-position:left top}}
+/* кружок «Фрукты» на телефоне = кружкам «Овощи»/«Корнеплоды» (карточка выше на разницу высоты заголовка) */
+@media (max-width:720px){.cat.big .cat-img{height:calc(78% - 5.1px)}}
+@media (max-width:480px){.cat.big .cat-img{height:calc(78% - 7.1px)}}
+@media (max-width:420px){.cat.big .cat-img{height:calc(78% - 8.1px)}}
