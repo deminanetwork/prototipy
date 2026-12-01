@@ -1210,3 +1210,19 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 }
 /* колонки страницы товара не распирает фото на узком экране */
 .pp>*{min-width:0}
+
+/* v19 — ТОЛЬКО телефон (до 720 px): одинаковый отступ 24 px от «N товаров» до стрелки на всех плашках каталога.
+   Высота плашки считается от содержимого. «Виноград и ягоды» на телефоне называется «Ягоды, виноград», чтобы влезть в одну строку.
+   Компьютер и планшет не меняются. */
+.cat .nm-m{display:none}
+@media (max-width:720px){
+  .cat .nm-d{display:none}
+  .cat .nm-m{display:inline}
+  .cat .h3{max-width:none}
+  .bento{grid-auto-rows:auto}
+  .cat{justify-content:flex-start}
+  .cat>div{margin-bottom:24px}
+  .cat .go{margin-top:auto;flex-shrink:0}
+}
+@media (min-width:421px) and (max-width:480px){.cat{padding:18px}.cat .h3{font-size:17px}}
+@media (max-width:370px){.cat.c-citrus,.cat.c-grapes{padding:12px}.cat.c-citrus .h3,.cat.c-grapes .h3{font-size:15px}}

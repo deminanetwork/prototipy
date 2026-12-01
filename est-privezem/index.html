@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body data-page="home">
 
@@ -180,7 +180,7 @@
 </main>
 
 <script src="js/typo.js"></script>
-<script src="js/data.js?v=3"></script>
+<script src="js/data.js?v=5"></script>
 <script src="js/app.js?v=11"></script>
 <script>
 window.init = function () {
@@ -191,7 +191,7 @@ window.init = function () {
   var cls = { fruits: 'c1 big', citrus: 'c5', grapes: 'c6', veg: 'c2 wide', roots: 'c4 wide', greens: 'c3 wide' };
   document.getElementById('cats').innerHTML = E.S.cats.map(function (c) {
     var n = P.filter(function (p) { return p.cat === c.id; }).length;
-    return '<a class="cat c-' + c.id + ' ' + cls[c.id] + ' rv" href="catalog.html?cat=' + c.id + '"><div><h3 class="h3">' + c.name + '</h3><span class="cnt">' + n + ' ' + (n % 10 === 1 && n !== 11 ? 'товар' : (n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'товара' : 'товаров')) + '</span></div><span class="go"><i class="ti ti-arrow-up-right"></i></span>' + '<img class="cat-img" src="img/d/cat-' + c.id + '.webp" alt="" width="720" height="720" loading="lazy">' + '</a>';
+    return '<a class="cat c-' + c.id + ' ' + cls[c.id] + ' rv" href="catalog.html?cat=' + c.id + '"><div><h3 class="h3">' + (c.short ? '<span class="nm-d">' + c.name + '</span><span class="nm-m">' + c.short + '</span>' : c.name) + '</h3><span class="cnt">' + n + ' ' + (n % 10 === 1 && n !== 11 ? 'товар' : (n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'товара' : 'товаров')) + '</span></div><span class="go"><i class="ti ti-arrow-up-right"></i></span>' + '<img class="cat-img" src="img/d/cat-' + c.id + '.webp" alt="" width="720" height="720" loading="lazy">' + '</a>';
   }).join('');
   document.getElementById('local').innerHTML = P.filter(function (p) { return p.local; }).slice(0, 6).map(function (p) {
     return '<a class="mini" href="product.html?id=' + p.id + '">' + E.pic(p) + '<b>' + E.T(p.name) + '</b><span>' + p.price + '&nbsp;₽' + E.unitLbl(p) + '</span></a>';
