@@ -1239,3 +1239,5 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 @media (max-width:420px){.cat.big .cat-img{height:calc(78% - 8.1px)}}
 /* узкие телефоны: кнопки «1 пуч. / 2 пуч. …» переносятся внутри карточки покупки, а не вылезают за край */
 .buy-box>*,.qty-row>*{min-width:0}
+/* телефон: при переходе из меню к разделу заголовок не прячется под шапкой */
+@media (max-width:720px){section[id]{scroll-margin-top:66px}}

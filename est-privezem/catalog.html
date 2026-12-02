@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body data-page="catalog">
 <main class="wrap">
@@ -54,6 +54,9 @@ window.init = function () {
     document.getElementById('flist').innerHTML = cats.map(function (c) { return '<button data-cat="' + c.id + '" class="' + (st.cat === c.id ? 'on' : '') + '">' + c.name + '<small>' + cnt(c.id) + '</small></button>'; }).join('');
     document.getElementById('chips').innerHTML = cats.map(function (c) { return '<button class="chip' + (st.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' + c.name + '</button>'; }).join('') +
       '<button class="chip' + (st.local ? ' on' : '') + '" data-local><i class="ti ti-plant-2"></i>Местное</button>';
+    /* телефон: прокручиваем ленту разделов так, чтобы выбранный был виден */
+    var row = document.getElementById('chips'), on = row.querySelector('.chip.on');
+    if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 16);
   }
   function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
   function draw() {
