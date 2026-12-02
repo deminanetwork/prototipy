@@ -1241,3 +1241,5 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 .buy-box>*,.qty-row>*{min-width:0}
 /* телефон: при переходе из меню к разделу заголовок не прячется под шапкой */
 @media (max-width:720px){section[id]{scroll-margin-top:66px}}
+/* телефон: на странице «Спасибо» обе кнопки одной ширины, по ширине карточек шагов */
+@media (max-width:720px){.ok-btns{flex-direction:column;align-items:stretch;align-self:stretch;width:100%}.ok-btns .btn{width:100%;justify-content:center}}
