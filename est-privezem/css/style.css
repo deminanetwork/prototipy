@@ -1243,3 +1243,5 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 @media (max-width:720px){section[id]{scroll-margin-top:66px}}
 /* телефон: на странице «Спасибо» обе кнопки одной ширины, по ширине карточек шагов */
 @media (max-width:720px){.ok-btns{flex-direction:column;align-items:stretch;align-self:stretch;width:100%}.ok-btns .btn{width:100%;justify-content:center}}
+/* компьютер: на странице «Спасибо» кнопки рядом, одной ширины, отступ от карточек шагов 40 px (было 18) */
+@media (min-width:721px){.ok-btns{margin-top:22px}.ok-btns .btn{min-width:208px;justify-content:center}}
