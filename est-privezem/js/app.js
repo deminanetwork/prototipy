@@ -21,7 +21,7 @@
   /* единицы: кг, шт, пучок, упаковка */
   var U_SHORT = { 'шт': 'шт', 'пучок': 'пуч.', 'уп': 'уп.' }, U_ONE = { 'шт': 'шт', 'пучок': 'пучок', 'уп': 'уп.' };
   function fmtQty(p, q) { return p.unit === 'kg' ? String(q).replace('.', ',') + ' кг' : q + ' ' + U_SHORT[p.u || 'шт']; }
-  function oneLbl(p) { return p.unit === 'kg' ? '1 кг' : '1 ' + U_ONE[p.u || 'шт']; }
+  function oneLbl(p) { return p.unit === 'kg' ? '0,5 кг' : '1 ' + U_ONE[p.u || 'шт']; }
   function rub(n) { return Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'; }
   function unitLbl(p) { return p.unit === 'kg' ? '/кг' : '/' + U_ONE[p.u || 'шт']; }
   /* временная заглушка вместо фото: значок на плашке цвета раздела */
@@ -38,14 +38,15 @@
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
 
   function totals() {
-    var sum = 0, count = 0, okMin = false;
+    var sum = 0, count = 0, kg = 0;
     Object.keys(cart).forEach(function (k) {
       var x = parseKey(k), q = cart[k]; if (!x.p) return;
       sum += x.p.price * q; count++;
-      if (x.p.unit === 'kg' && q >= 1) okMin = true;
+      if (x.p.unit === 'kg') kg += q;
     });
     var del = count ? (sum >= FREE_FROM ? 0 : ZONES[zone].price) : 0;
-    return { sum: sum, count: count, okMin: okMin, del: del, total: sum + del };
+    /* минимальный заказ — 1 кг весового товара в сумме, можно из разных товаров */
+    return { sum: sum, count: count, kg: kg, okMin: kg >= 1, del: del, total: sum + del };
   }
   function setQty(k, q) {
     var p = parseKey(k).p;
@@ -54,7 +55,7 @@
   }
   function add(id, v, q) {
     var p = byId[id], k = keyOf(id, v);
-    var start = q || (p.unit === 'kg' ? 1 : 1);
+    var start = q || (p.unit === 'kg' ? .5 : 1);
     setQty(k, (cart[k] || 0) + (cart[k] ? (p.unit === 'kg' ? .5 : 1) : start));
     toast('Добавили: ' + lineName(p, v) + ' — ' + fmtQty(p, cart[k]));
     var c = document.querySelector('.cart-btn .cnt'); if (c) { c.classList.add('bump'); setTimeout(function () { c.classList.remove('bump'); }, 250); }

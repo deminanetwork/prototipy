@@ -21,7 +21,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=5"></script>
-<script src="js/app.js?v=16"></script>
+<script src="js/app.js?v=17"></script>
 <script>
 window.init = function () {
   var E = EP, box = document.getElementById('box');
@@ -51,7 +51,7 @@ window.init = function () {
     var prog = left > 0
       ? '<div class="progress"><span>До бесплатной доставки — <b>' + E.rub(left) + '</b></span><div class="bar"><i style="width:' + pct + '%"></i></div></div>'
       : '<div class="progress" style="background:var(--sage-soft)"><span><i class="ti ti-gift" style="color:var(--terra)"></i> <b>Доставка бесплатная</b> — заказ больше 2&nbsp;000&nbsp;₽</span></div>';
-    var warn = t.okMin ? '' : '<div class="warn"><i class="ti ti-info-circle"></i><span>Минимальный заказ — 1&nbsp;кг одного товара. Добавьте ещё 0,5&nbsp;кг к любому весовому товару, и можно оформлять.</span></div>';
+    var warn = t.okMin ? '' : '<div class="warn"><i class="ti ti-info-circle"></i><span>Минимальный заказ — 1&nbsp;кг весового товара, можно из&nbsp;разных: например, 0,5&nbsp;кг яблок и&nbsp;0,5&nbsp;кг груш. Добавьте ещё ' + String(Math.max(.5, 1 - t.kg)).replace('.', ',') + '&nbsp;кг любого весового товара, и&nbsp;можно оформлять.</span></div>';
     box.innerHTML = '<div class="cart-layout"><div class="lines">' + lines +
       '<div class="note" style="margin-top:8px"><i class="ti ti-scale"></i><span>Взвешиваем точно. Небольшие отклонения в весе — в вашу пользу, поэтому сумма к оплате не вырастет.</span></div></div>' +
       '<aside class="summary"><h2 class="h3">Ваш заказ</h2>' +
