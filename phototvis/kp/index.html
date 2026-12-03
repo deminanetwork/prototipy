@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>phototvis&nbsp;— анализ и&nbsp;предложение по&nbsp;сайту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Роли цветов постоянные, значения — под клиента: акцент из логотипа или обложки группы */
+:root{
+  --sage:#A02E25; --sage-dark:#1C1816; --sage-ink:#86251E; --gold:#9A6B3C; --mint:#E4B9B2;
+  --bg:#FBF9F6; --paper:#fff; --ink:#23241F; --muted:#666A63; --line:#E3DFD3; --tint:#F6ECE9; --warn:#FBF3E2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Manrope,system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:46px;margin-bottom:16px}
+h2{font-size:32px;margin:0 0 6px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:11px 0}
+.sub{color:var(--muted);font-size:14.5px}
+p.sub{max-width:72ch}
+header{background:var(--sage-dark);color:#fff;padding:56px 0 48px}
+header .eyebrow{letter-spacing:3.4px;text-transform:uppercase;font-size:12px;color:var(--mint);margin-bottom:18px}
+header h1{color:#fff;max-width:24ch}
+header p{color:#E8E1D8;max-width:64ch}
+header .sub{color:#AEB9AE;margin-top:20px}
+header a{color:#E4E9E1}
+section{padding:46px 0 6px}
+.sec-num{display:block;width:max-content;font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:var(--sage);border-bottom:2px solid var(--sage);padding-bottom:5px;margin-bottom:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin:14px 0}
+.card .n{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--sage);line-height:1;margin-bottom:6px}
+.grid.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid.two{grid-template-columns:1fr} h1{font-size:36px}}
+.adv{list-style:none;padding:0;margin:14px 0}
+.adv li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line);position:relative}
+.adv li:before{content:"";position:absolute;left:4px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.adv li:last-child{border:0}
+.why{background:var(--tint);border-left:3px solid var(--sage);border-radius:0 9px 9px 0;padding:11px 16px;margin-top:12px;font-size:15.5px}
+.seg{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px;margin:12px 0}
+.tag{display:inline-block;background:var(--tint);color:var(--sage-ink);font-size:12.5px;letter-spacing:.4px;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.src{color:var(--muted);font-size:14px;margin-top:2px}
+.note{background:var(--warn);border-radius:12px;padding:16px 20px;margin:18px 0;font-size:15.5px}
+.note strong{color:#7A5A22}
+ol.tasks{padding-left:22px}
+ol.tasks li{margin:12px 0}
+.cta{background:var(--sage-dark);color:#fff;border-radius:16px;padding:34px;text-align:center;margin:22px 0}
+.cta h3{color:#fff;font-size:28px}
+.cta a.btn{display:inline-block;background:var(--mint);color:var(--sage-dark);padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:14px}
+.cta .url{display:block;margin-top:13px;color:#D6DED4;font-size:15px;word-break:break-all}
+.cta p{color:#DCE3DA;max-width:56ch;margin:0 auto}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin:14px 0}
+.offer-main{border:2px solid var(--sage);background:#FAFCF8}
+.badge{display:inline-block;background:var(--sage);color:#fff;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:3px 11px;border-radius:6px;margin-bottom:9px}
+blockquote{margin:14px 0;padding:14px 20px;background:var(--paper);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;font-style:italic;color:#353B36}
+footer{margin-top:56px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer p{max-width:70ch}
+footer a{color:var(--sage-dark)}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:100%;padding:0 14mm}
+  header{padding:16mm 0 11mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:7mm 0 0}
+  h2{margin-top:2mm}
+  .adv li{padding:7px 0 7px 24px}
+  p{margin:8px 0}
+  .card,.seg,.offer,.cta,.note,.why,blockquote{page-break-inside:avoid;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3,.sec-num{page-break-after:avoid;break-after:avoid}
+  .card,.seg,.offer{padding:16px 20px;margin:10px 0}
+  .why{margin-top:9px;padding:9px 14px}
+  .cta{padding:24px;margin:16px 0}
+  footer{margin-top:28px;padding:18px 0 20px}
+  h1{font-size:28pt}h2{font-size:20pt}h3{font-size:14pt}
+  a{color:inherit;text-decoration:none}
+  @page{margin:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Анализ и&nbsp;предложение · Демина Галина</div>
+    <h1>Виктория Багдасарова: разбор сайта, Instagram и&nbsp;предложение по&nbsp;новому сайту</h1>
+    <p>Виктория, перед&nbsp;тем&nbsp;как&nbsp;что-то предлагать, я&nbsp;разобрала ваш&nbsp;сайт phototvis.ru&nbsp;— все&nbsp;пять страниц: главную, услуги, отзывы, контакты и&nbsp;гайд. В&nbsp;Instagram посмотрела шапку профиля, разделы «актуального» и&nbsp;подписи последних постов. Отдельно поискала сайты контент-фотографов в&nbsp;Саратове и&nbsp;посмотрела, как&nbsp;устроены сайты фотографов в&nbsp;Москве, Калуге и&nbsp;Тюмени. Ниже&nbsp;— что&nbsp;я&nbsp;увидела и&nbsp;что&nbsp;предлагаю сделать.</p>
+    <p class="sub">Источники: сайт <a href="https://phototvis.ru/">phototvis.ru</a>, Instagram <a href="https://www.instagram.com/phototvis/">@phototvis</a>, сайты фотографов из&nbsp;других городов (список в&nbsp;конце). Данные собраны 3 декабря 2026 года.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <span class="sec-num">01 · Главные выводы</span>
+  <h2>Пять вещей, которые я&nbsp;увидела</h2>
+  <div class="card">
+    <div class="n">1</div>
+    <h3>Личных сайтов контент-фотографов Саратова с&nbsp;ценами я&nbsp;не&nbsp;нашла</h3>
+    <p>Искала как&nbsp;обычный клиент: находятся профили на&nbsp;агрегаторах (Profi.ru, Workspace), а&nbsp;не&nbsp;сайты фотографов. У&nbsp;сильных фотографов в&nbsp;Москве, Калуге и&nbsp;Тюмени на&nbsp;сайте есть цены, афиша фотопроектов, студии и&nbsp;отзывы с&nbsp;датами. В&nbsp;Саратове это&nbsp;место пока свободно.</p>
+  </div>
+  <div class="card">
+    <div class="n">2</div>
+    <h3>Нынешний сайт выглядит недоделанным</h3>
+    <p>Вместо логотипа стоит заготовка шаблона «Logo.», в&nbsp;подвале&nbsp;— «Текст внизу сайта. Информация об&nbsp;авторских правах.», Заявки к&nbsp;вам приходят и&nbsp;в&nbsp;Instagram, и&nbsp;в&nbsp;Telegram, а&nbsp;на&nbsp;сайте дорогу туда почти не&nbsp;найти: на&nbsp;странице «Контакты»&nbsp;— только маленькая иконка Telegram, ссылки на&nbsp;Instagram нет&nbsp;вообще.</p>
+  </div>
+  <div class="card">
+    <div class="n">3</div>
+    <h3>Главная не&nbsp;отвечает на&nbsp;вопрос «что&nbsp;и&nbsp;почём»</h3>
+    <p>На&nbsp;главной&nbsp;— имя, фото и&nbsp;кнопка «Заказать». Ни&nbsp;слова о&nbsp;том, что&nbsp;и&nbsp;кому вы&nbsp;снимаете. Цены (7&nbsp;000, 8&nbsp;000 и&nbsp;10&nbsp;000&nbsp;₽) есть, но&nbsp;спрятаны на&nbsp;отдельной странице.</p>
+  </div>
+  <div class="card">
+    <div class="n">4</div>
+    <h3>Самое сильное спрятано в&nbsp;Instagram</h3>
+    <p>Фотодни с&nbsp;командой (NEW YEAR PROJECT 2026: 7 участниц, стилист, визажист, парикмахер и&nbsp;студия), подарочный сертификат, пост «Как&nbsp;проходит работа со&nbsp;мной»&nbsp;— 868 отметок «нравится». На&nbsp;сайте нет&nbsp;ничего из&nbsp;этого.</p>
+  </div>
+  <div class="card">
+    <div class="n">5</div>
+    <h3>Отзывов на&nbsp;сайте 7&nbsp;— от&nbsp;трёх человек и&nbsp;без&nbsp;дат</h3>
+    <p>Ляман&nbsp;— 3 отзыва, Мария&nbsp;— 3, Анна&nbsp;— 1. А&nbsp;в&nbsp;Instagram у&nbsp;вас два раздела «отзывы». И&nbsp;одна нестыковка: на&nbsp;сайте готовые фото «за&nbsp;1–4 дня», в&nbsp;посте от&nbsp;7 декабря 2025 года&nbsp;— «через&nbsp;4–5 дней».</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-num">02 · Ваши преимущества</span>
+  <h2>Что&nbsp;у&nbsp;вас уже&nbsp;сильного</h2>
+  <p class="sub">Это&nbsp;не&nbsp;мои придумки&nbsp;— всё взято с&nbsp;вашего сайта и&nbsp;из&nbsp;ваших постов.</p>
+  <ul class="adv">
+    <li><b>Узнаваемый стиль.</b> Вы&nbsp;сами пишете, что&nbsp;один из&nbsp;самых частых вопросов в&nbsp;директе&nbsp;— где&nbsp;это&nbsp;снято, и&nbsp;шутите: «снимаю в&nbsp;стиле&nbsp;— как&nbsp;будто не&nbsp;в&nbsp;Саратове». Это&nbsp;готовый заголовок для&nbsp;сайта.</li>
+    <li><b>Понятные цены.</b> Три пакета: 7&nbsp;000, 8&nbsp;000 и&nbsp;10&nbsp;000&nbsp;₽, в&nbsp;каждом ретушь и&nbsp;монтаж reels.</li>
+    <li><b>Скорость.</b> Все&nbsp;исходники&nbsp;— в&nbsp;течение дня после&nbsp;съёмки, от&nbsp;200 кадров. Анна в&nbsp;отзыве отметила именно это:&nbsp;«понравилась скорость работы, разнообразие кадров».</li>
+    <li><b>Снимаете страх «я&nbsp;не&nbsp;умею позировать».</b> «Вы&nbsp;и&nbsp;не&nbsp;должны этого уметь, на&nbsp;это&nbsp;у&nbsp;вас есть я»&nbsp;— пост с&nbsp;этими словами собрал 868 отметок «нравится».</li>
+    <li><b>Берёте организацию на&nbsp;себя.</b> Подбираете студию или&nbsp;улицу, «бронь студии на&nbsp;мне», советуете визажиста и&nbsp;стилиста, помогаете с&nbsp;образами.</li>
+    <li><b>Своя команда.</b> Стилисты, визажист, парикмахер и&nbsp;студия «Фотоника»&nbsp;— вы&nbsp;отмечаете их&nbsp;в&nbsp;постах, это&nbsp;показывает уровень съёмок.</li>
+    <li><b>Фотодни.</b> NEW YEAR PROJECT 2026&nbsp;— семь героинь за&nbsp;один проект: «всё, что&nbsp;вам нужно в&nbsp;этот&nbsp;день,&nbsp;— прийти, расслабиться и&nbsp;получать удовольствие».</li>
+    <li><b>Street круглый год.</b> «Осень и&nbsp;зима не&nbsp;повод отказываться от&nbsp;street-съёмок&nbsp;— всегда можно зайти в&nbsp;кофейню».</li>
+    <li><b>Формат для&nbsp;соцсетей.</b> Снимаете на&nbsp;Canon G7X и&nbsp;iPhone 17 Pro Max. Ляман: «самый лучший мобильный фотограф в&nbsp;истории моей жизни».</li>
+    <li><b>К&nbsp;вам возвращаются.</b> Мария оставила три отзыва: «как&nbsp;всегда прекрасно отсняли».</li>
+  </ul>
+</section>
+
+<section>
+  <span class="sec-num">03 · Сейчас</span>
+  <h2>Что&nbsp;работает и&nbsp;что&nbsp;провисает</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Работает</h3>
+      <ul class="adv">
+        <li>Instagram: больше 6&nbsp;000 подписчиков и&nbsp;больше тысячи публикаций</li>
+        <li>Reels «у&nbsp;меня Саратов в&nbsp;прайме»&nbsp;— 1&nbsp;420 отметок «нравится», 215 комментариев</li>
+        <li>Цены и&nbsp;состав пакетов уже&nbsp;написаны</li>
+        <li>Гайд по&nbsp;подготовке к&nbsp;съёмке&nbsp;— полезный и&nbsp;подробный</li>
+        <li>Шпаргалки по&nbsp;позингу уже&nbsp;собраны: портрет, позы сидя, стоя в&nbsp;полный рост и&nbsp;не&nbsp;в&nbsp;полный рост</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Провисает</h3>
+      <ul class="adv">
+        <li>Сайт не&nbsp;работает на&nbsp;вас: «Logo.» вместо логотипа, текст-заглушка в&nbsp;подвале, в&nbsp;«Контактах»&nbsp;— одна маленькая иконка Telegram</li>
+        <li>Нет&nbsp;ссылки на&nbsp;Instagram, откуда приходит часть заявок</li>
+        <li>Фотодни, сертификат и&nbsp;команда&nbsp;— только в&nbsp;сторис и&nbsp;постах</li>
+        <li>Шпаргалки по&nbsp;позингу&nbsp;— мелкие коллажи: позы не&nbsp;разглядеть, особенно с&nbsp;телефона</li>
+        <li>Отзывы без&nbsp;дат, а&nbsp;сроки готовности расходятся: 1–4 дня на&nbsp;сайте и&nbsp;4–5 в&nbsp;посте</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-num">04 · Конкуренты</span>
+  <h2>Как&nbsp;это&nbsp;делают фотографы в&nbsp;других городах</h2>
+  <p>В&nbsp;Саратове я&nbsp;не&nbsp;нашла личных сайтов контент-фотографов с&nbsp;ценами&nbsp;— по&nbsp;запросу находятся профили на&nbsp;Profi.ru и&nbsp;Workspace. Поэтому посмотрела, как&nbsp;устроены сайты фотографов и&nbsp;фотостудий в&nbsp;других городах: что&nbsp;у&nbsp;них работает на&nbsp;имидж и&nbsp;чего не&nbsp;хватает.</p>
+  <div class="card">
+    <span class="tag">Москва</span>
+    <h3>Олег Багмуцкий, bagmutskiy.com</h3>
+    <p class="src">личный сайт · цены «от&nbsp;25&nbsp;000&nbsp;₽» на&nbsp;главной</p>
+    <p>Цены прямо на&nbsp;главной, отзывы с&nbsp;Яндекс Карт с&nbsp;датами, логотипы крупных клиентов и&nbsp;публикации в&nbsp;журналах, авторский фотопроект отдельной страницей, гайд по&nbsp;подготовке.</p>
+    <div class="why">Логотипов и&nbsp;журналов у&nbsp;вас нет,&nbsp;но&nbsp;есть команда, с&nbsp;которой вы&nbsp;снимаете. Имена стилистов, визажистов и&nbsp;студии на&nbsp;сайте работают так&nbsp;же&nbsp;— показывают уровень.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Тюмень</span>
+    <h3>Страница фотодня Black, zaitsevatmn.ru</h3>
+    <p class="src">сайт фотографа · 6&nbsp;500&nbsp;₽ за&nbsp;участие</p>
+    <p>Под&nbsp;каждый фотодень&nbsp;— своя страница: концепция, что&nbsp;надеть, что&nbsp;входит, сколько фото в&nbsp;ретуши, команда со&nbsp;ссылками и&nbsp;кнопка записи в&nbsp;мессенджер с&nbsp;готовым текстом. Но&nbsp;анонс 2020 года до&nbsp;сих пор висит как&nbsp;«запись открыта».</p>
+    <div class="why">У&nbsp;вас уже&nbsp;есть фотодни с&nbsp;командой. Анонс на&nbsp;сайте можно переслать в&nbsp;чат или&nbsp;сторис&nbsp;— а&nbsp;прошедший проект показывать как&nbsp;«как&nbsp;это&nbsp;было», а&nbsp;не&nbsp;как&nbsp;открытую запись.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Калуга</span>
+    <h3>«Пространство», prostranstvo-kaluga.ru</h3>
+    <p class="src">сайт фотостудии · проекты около&nbsp;1&nbsp;800–3&nbsp;000&nbsp;₽</p>
+    <p>Афиша тематических проектов с&nbsp;датами и&nbsp;ценами, студии с&nbsp;адресами и&nbsp;ценой часа, цифры опыта (с&nbsp;2019 года, 281 фотопроект), условия предоплаты и&nbsp;возврата. Часть дат в&nbsp;афише уже&nbsp;прошла.</p>
+    <div class="why">Вы&nbsp;тоже бронируете студию сами. Если&nbsp;на&nbsp;сайте будет обзор студий и&nbsp;локаций, клиент заранее увидит, где&nbsp;будет съёмка, а&nbsp;вы&nbsp;будете меньше объяснять в&nbsp;директе.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Москва</span>
+    <h3>Фотостудия, photographermsc.ru</h3>
+    <p class="src">сайт-лендинг · цена в&nbsp;первом экране</p>
+    <p>«Всё включено» (стилист, одежда, макияж), этапы работы от&nbsp;заявки до&nbsp;готовых фото, помощь с&nbsp;позированием как&nbsp;отдельное обещание.</p>
+    <div class="why">Ваш&nbsp;пост «Как&nbsp;проходит работа со&nbsp;мной»&nbsp;— те&nbsp;же этапы, только честнее и&nbsp;вашими словами. Ему место на&nbsp;сайте.</div>
+  </div>
+  <div class="note"><strong>Кто на&nbsp;самом деле забирает поиск.</strong> Человек, который ищет фотографа не&nbsp;через&nbsp;Instagram, попадает на&nbsp;агрегаторы, где&nbsp;фотографы&nbsp;— карточки в&nbsp;общем списке. Сайт со&nbsp;стилем, ценами, проектами и&nbsp;отзывами&nbsp;— то,&nbsp;что&nbsp;можно найти в&nbsp;поиске и&nbsp;переслать подруге.</div>
+</section>
+
+<section>
+  <span class="sec-num">05 · Покупатели</span>
+  <h2>Кто к&nbsp;вам приходит</h2>
+  <div class="seg"><span class="tag">основной поток</span>
+    <h3>1. Девушки на&nbsp;street или&nbsp;в&nbsp;студию&nbsp;— «для&nbsp;себя и&nbsp;соцсетей»</h3>
+    <p>Видно по&nbsp;постам со&nbsp;street-съёмками и&nbsp;вопросу из&nbsp;директа «где&nbsp;это&nbsp;снято?». Вопрос к&nbsp;сайту: «как&nbsp;это&nbsp;будет выглядеть у&nbsp;меня и&nbsp;сколько стоит?»</p></div>
+  <div class="seg"><span class="tag">высокий чек</span>
+    <h3>2. Эксперты, которым нужен контент для&nbsp;блога</h3>
+    <p>Нутрициолог, косметологи, врач&nbsp;— в&nbsp;постах от&nbsp;ноября 2026 года. Вопрос: «сможете снять так,&nbsp;чтобы&nbsp;хватило на&nbsp;ленту?»&nbsp;— ответ: пакет с&nbsp;визуальной концепцией на&nbsp;15 постов.</p></div>
+  <div class="seg"><span class="tag">семья и&nbsp;пары</span>
+    <h3>3. Пары и&nbsp;семьи&nbsp;— love story, семейные, свадьбы</h3>
+    <p>Тариф «Love story | Семейная», разделы «семейные» и&nbsp;«wedding», отзыв о&nbsp;съёмке с&nbsp;собакой. Вопрос: «будет&nbsp;ли нам комфортно, если&nbsp;мы&nbsp;не&nbsp;модели?»</p></div>
+  <div class="seg"><span class="tag">подарок</span>
+    <h3>4. Те,&nbsp;кто дарит съёмку</h3>
+    <p>Раздел certificate в&nbsp;Instagram. Вопрос: «как&nbsp;купить сертификат и&nbsp;что&nbsp;получит человек?»</p></div>
+</section>
+
+<section>
+  <span class="sec-num">06 · Логика сайта</span>
+  <h2>Что&nbsp;должен решать сайт</h2>
+  <ol class="tasks">
+    <li><b>Показывать стиль за&nbsp;пять секунд.</b> Первый экран вашими словами&nbsp;— «снимаю так,&nbsp;будто это&nbsp;не&nbsp;Саратов»&nbsp;— и&nbsp;лучшие кадры.</li>
+    <li><b>Отвечать на&nbsp;вопрос цены.</b> Три пакета с&nbsp;составом на&nbsp;главной, а&nbsp;не&nbsp;на&nbsp;отдельной странице.</li>
+    <li><b>Снимать страх.</b> «Не&nbsp;умеете позировать? И&nbsp;не&nbsp;должны»&nbsp;— и&nbsp;четыре шага, как&nbsp;проходит съёмка.</li>
+    <li><b>Анонсировать фотопроекты.</b> Дата, тема, команда, цена и&nbsp;запись в&nbsp;один клик&nbsp;— ссылку на&nbsp;анонс удобно пересылать.</li>
+    <li><b>Показывать студии и&nbsp;локации.</b> Где&nbsp;снимаем и&nbsp;для&nbsp;какой съёмки подходит каждое место.</li>
+    <li><b>Вести в&nbsp;директ.</b> Каждая кнопка открывает Instagram или&nbsp;Telegram&nbsp;— туда, где&nbsp;вы&nbsp;и&nbsp;так&nbsp;отвечаете.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="sec-num">07 · Прототип</span>
+  <h2>Чтобы&nbsp;не&nbsp;объяснять словами</h2>
+  <p>Я&nbsp;собрала прототип сайта на&nbsp;данных вашего сайта и&nbsp;Instagram: главная, портфолио с&nbsp;фильтрами по&nbsp;направлениям, страница отдельной съёмки и&nbsp;ваш&nbsp;гайд по&nbsp;подготовке&nbsp;— в&nbsp;нём список вещей с&nbsp;собой можно отмечать галочками.</p>
+  <p>На&nbsp;главной&nbsp;— фотопроекты, студии и&nbsp;локации, цены, отзывы и&nbsp;форма брони. Сайт написан от&nbsp;вашего лица и&nbsp;одинаково удобно открывается с&nbsp;компьютера и&nbsp;телефона.</p>
+  <p>Дальше проще один раз открыть и&nbsp;посмотреть самой.</p>
+  <div class="cta">
+    <h3>Прототип сайта phototvis</h3>
+    <p>Открывается с&nbsp;компьютера и&nbsp;телефона, регистрация не&nbsp;нужна.</p>
+    <a class="btn" href="https://deminanetwork.github.io/prototipy/phototvis/">Открыть прототип</a>
+    <span class="url">deminanetwork.github.io/prototipy/phototvis</span>
+  </div>
+  <p class="sub">Честно: вместо фотографий пока заглушки&nbsp;— поставим ваши снимки. Два анонса фотопроектов показаны для&nbsp;примера, тему, дату и&nbsp;цену впишем ваши. Форма ничего не&nbsp;отправляет&nbsp;— это&nbsp;демонстрация, а&nbsp;не&nbsp;готовый сайт.</p>
+</section>
+
+<section>
+  <span class="sec-num">08 · Чем&nbsp;зацепить клиента</span>
+  <h2>Варианты, из&nbsp;которых можно выбрать</h2>
+  <div class="offer offer-main">
+    <span class="badge">заложено в&nbsp;прототип</span>
+    <h3>А.&nbsp;Афиша фотопроектов</h3>
+    <p>Тематический фотодень с&nbsp;готовой командой и&nbsp;ограниченным числом мест&nbsp;— как&nbsp;NEW YEAR PROJECT. На&nbsp;сайте&nbsp;— карточка с&nbsp;датой, ценой и&nbsp;кнопкой «Записаться», которая открывает Telegram с&nbsp;готовым текстом. Ссылку на&nbsp;анонс удобно ставить в&nbsp;сторис и&nbsp;пересылать.</p>
+  </div>
+  <div class="offer">
+    <h3>Б. Сертификат к&nbsp;праздникам</h3>
+    <p>Сертификат у&nbsp;вас уже&nbsp;есть. На&nbsp;сайте его&nbsp;можно выделить к&nbsp;Новому году и&nbsp;8 Марта: «подарите съёмку&nbsp;— человек сам выберет формат и&nbsp;дату».</p>
+  </div>
+  <div class="offer">
+    <h3>В.&nbsp;Гайд и&nbsp;шпаргалки по&nbsp;позам</h3>
+    <p>Гайд уже&nbsp;написан, и&nbsp;в&nbsp;нём есть четыре шпаргалки по&nbsp;позингу. Сейчас это&nbsp;мелкие коллажи, на&nbsp;которых позы не&nbsp;разглядеть. Если&nbsp;сделать для&nbsp;них отдельную страницу&nbsp;— крупно, по&nbsp;одной позе с&nbsp;короткой подсказкой,&nbsp;— человек, который ещё&nbsp;сомневается, получит пользу заранее и&nbsp;запомнит, у&nbsp;кого.</p>
+  </div>
+  <div class="offer">
+    <h3>Г. Контент на&nbsp;сезон для&nbsp;экспертов</h3>
+    <p>Пакет «Контент с&nbsp;визуальной концепцией» уже&nbsp;рассчитан на&nbsp;15 постов. Его&nbsp;можно предложить экспертам как&nbsp;съёмку раз в&nbsp;сезон&nbsp;— чтобы&nbsp;лента не&nbsp;простаивала.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding:0">
+    <p>Данные собраны 3 декабря 2026 года: сайт <a href="https://phototvis.ru/">phototvis.ru</a>, Instagram <a href="https://www.instagram.com/phototvis/">@phototvis</a>; сайты <a href="https://bagmutskiy.com/">bagmutskiy.com</a>, <a href="https://zaitsevatmn.ru/black">zaitsevatmn.ru/black</a>, <a href="http://prostranstvo-kaluga.ru/">prostranstvo-kaluga.ru</a>, <a href="https://photographermsc.ru/">photographermsc.ru</a>.</p>
+    <p><b>Демина Галина</b> — разработка сайтов для&nbsp;малого бизнеса. Прототип: deminanetwork.github.io/prototipy/phototvis · <a href="KP-phototvis.pdf">PDF-версия этого документа</a></p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
