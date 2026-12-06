@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=37">
 </head>
 <body data-page="catalog">
 <main class="wrap">
@@ -22,7 +22,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=18"></script>
+<script src="js/app.js?v=20"></script>
 <script>
 window.init = function () {
   var E = EP, id = new URLSearchParams(location.search).get('id'), p = E.byId[id] || E.S.products[0];
@@ -64,7 +64,7 @@ window.init = function () {
     document.querySelectorAll('#presets button').forEach(function (b) { b.classList.toggle('on', +b.dataset.q === qty); });
     var inc = E.cart()[k()];
     document.getElementById('buy').innerHTML = inc ? (inc === qty ? '<i class="ti ti-check"></i>В корзине · перейти' : '<i class="ti ti-refresh"></i>Изменить в корзине на ' + E.fmtQty(p, qty)) : '<i class="ti ti-shopping-bag-plus"></i>В корзину за ' + E.rub(p.price * qty);
-    document.getElementById('incart').innerHTML = inc ? 'Сейчас в корзине: ' + E.fmtQty(p, inc) + ' · <a href="cart.html" style="color:var(--green);font-weight:600">открыть корзину</a>' : (isKg ? 'Заказ — от 1 кг, можно из разных товаров' : 'Добавьте к заказу хотя бы 1 кг весового товара');
+    document.getElementById('incart').innerHTML = inc ? 'Сейчас в корзине: ' + E.fmtQty(p, inc) + ' · <a href="cart.html" style="color:var(--green);font-weight:600">открыть корзину</a>' : 'Минимальный заказ — от 900 ₽, можно из разных товаров';
   }
   document.getElementById('presets').onclick = function (e) { var b = e.target.closest('button'); if (b) { qty = +b.dataset.q; draw(); } };
   document.getElementById('minus').onclick = function () { qty = Math.max(mn, qty - stp); draw(); };

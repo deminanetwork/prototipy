@@ -45,8 +45,8 @@
       if (x.p.unit === 'kg') kg += q;
     });
     var del = count ? (sum >= FREE_FROM ? 0 : ZONES[zone].price) : 0;
-    /* минимальный заказ — 1 кг весового товара в сумме, можно из разных товаров */
-    return { sum: sum, count: count, kg: kg, okMin: kg >= 1, del: del, total: sum + del };
+    /* минимальный заказ — 900 ₽ за товары, любые: весовые и штучные */
+    return { sum: sum, count: count, kg: kg, okMin: sum >= 900, min: 900, del: del, total: sum + del };
   }
   function setQty(k, q) {
     var p = parseKey(k).p;
@@ -80,7 +80,7 @@
     var links = nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
     var h = document.createElement('div');
     h.innerHTML =
-      '<div class="proto-bar"><b>Прототип</b> · вместо фото товаров пока значки, настоящие фото добавим позже · заказы не отправляются</div>' +
+      '<div class="proto-bar"><b>Прототип</b> · заказы не отправляются</div>' +
       '<header class="hdr"><div class="wrap">' +
       '<a class="logo" href="index.html" aria-label="есть привезём — на главную"><b>есть</b><span>привезём</span></a>' +
       '<nav class="nav" aria-label="Главное меню">' + links + '</nav>' +
@@ -106,7 +106,7 @@
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '"><img src="img/d/i-phone.svg" alt="" width="22" height="22">' + PHONE + '</a>' +
       '<a href="#" onclick="return demo(\'Telegram\')"><img src="img/d/i-plane.svg" alt="" width="22" height="22">Написать в Telegram</a>' +
       '<span><img src="img/d/i-clock.svg" alt="" width="22" height="22">' + T('Принимаем заказы ежедневно с 8:00 до 22:00, привозим в выбранный интервал') + '</span></div>' +
-      '</div></div><div class="ftr-bottom"><div class="wrap"><span>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + ' · ИП <span class="need">Нужно от вас: ФИО, ИНН, ОГРНИП</span></span><span>Прототип подготовила Демина Галина. Разработка сайтов для малого бизнеса</span></div></div>';
+      '</div></div><div class="ftr-bottom"><div class="wrap"><span>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<span class="ftr-ip">ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</span></span><span>Прототип подготовила Демина Галина. Разработка сайтов для малого бизнеса</span></div></div>';
     document.body.appendChild(f);
   }
   function refresh() {

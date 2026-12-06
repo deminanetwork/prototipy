@@ -1245,3 +1245,16 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 @media (max-width:720px){.ok-btns{flex-direction:column;align-items:stretch;align-self:stretch;width:100%}.ok-btns .btn{width:100%;justify-content:center}}
 /* компьютер: на странице «Спасибо» кнопки рядом, одной ширины, отступ от карточек шагов 40 px (было 18) */
 @media (min-width:721px){.ok-btns{margin-top:22px}.ok-btns .btn{min-width:208px;justify-content:center}}
+/* подвал: реквизиты ИП отдельной строкой под копирайтом */
+.ftr-ip{display:block;margin-top:4px}
+
+/* подвал без вертикальных линий */
+.ftr-grid>div{border-left:0}
+
+/* тёмная полоса подвала: строки друг под другом, слева, мельче (десктоп) */
+@media (min-width:721px){
+  .ftr-bottom{display:block;padding:30px 0 32px;font-size:12.5px;line-height:1.5}
+  .ftr-bottom .wrap{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:8px}
+  .ftr-bottom .wrap>span{text-align:left}
+  .ftr-ip{margin-top:2px}
+}
