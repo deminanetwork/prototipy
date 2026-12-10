@@ -27,8 +27,8 @@
         </div>
         <label class="check"><input type="checkbox" id="other"><span>Заказываю для&nbsp;другого человека, например для&nbsp;родителей</span></label>
         <div class="f2" id="otherBox" hidden>
-          <div class="fld"><label for="rname">Имя получателя</label><input id="rname" placeholder="Мария Ивановна"></div>
-          <div class="fld"><label for="rphone">Телефон получателя</label><input id="rphone" type="tel" placeholder="+7 (___) ___-__-__"></div>
+          <div class="fld"><label for="rname">Имя получателя</label><input id="rname" placeholder="Мария Ивановна"><span class="em">Напишите имя получателя, чтобы&nbsp;курьер знал, кому&nbsp;отдать заказ</span></div>
+          <div class="fld"><label for="rphone">Телефон получателя</label><input id="rphone" type="tel" placeholder="+7 (___) ___-__-__"><span class="em">Нужен номер получателя: курьер позвонит ему перед&nbsp;приездом</span></div>
         </div>
       </fieldset>
       <fieldset class="fs" style="border:0">
@@ -52,10 +52,11 @@
       <fieldset class="fs" style="border:0">
         <h3 class="h3"><i>4</i>Оплата</h3>
         <div class="zone-pick">
-          <label class="radio"><input type="radio" name="pay" value="online" checked><i class="ti ti-credit-card" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Картой на&nbsp;сайте<small>Т-Банк, чек придёт на&nbsp;почту или&nbsp;в&nbsp;СМС</small></span></label>
-          <label class="radio"><input type="radio" name="pay" value="card"><i class="ti ti-device-mobile" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Картой курьеру<small>Приложите карту или&nbsp;телефон к&nbsp;телефону курьера</small></span></label>
-          <label class="radio"><input type="radio" name="pay" value="cash"><i class="ti ti-cash" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Наличными курьеру<small>Подготовьте сумму без&nbsp;сдачи, если&nbsp;получится</small></span></label>
+          <label class="radio"><input type="radio" name="pay" value="online" checked><i class="ti ti-credit-card" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Картой на&nbsp;сайте<small>Т-Банк, чек придёт на&nbsp;почту</small></span></label>
+          <label class="radio"><input type="radio" name="pay" value="card"><i class="ti ti-device-mobile" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Картой курьеру<small>Приложите карту или&nbsp;телефон к&nbsp;телефону курьера, чек придёт по&nbsp;СМС</small></span></label>
+          <label class="radio"><input type="radio" name="pay" value="cash"><i class="ti ti-cash" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Наличными курьеру<small>Курьер выдаст бумажный чек. Подготовьте сумму без&nbsp;сдачи, если&nbsp;получится</small></span></label>
         </div>
+        <div class="fld" id="emailBox"><label for="email">Почта для&nbsp;чека</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru"><span class="em">Укажите почту, на&nbsp;неё придёт чек об&nbsp;оплате</span></div>
         <label class="check" id="agreeBox"><input type="checkbox" id="agree"><span>Соглашаюсь с <a href="docs.html#oferta" target="_blank">офертой</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных по <a href="docs.html#policy" target="_blank">политике конфиденциальности</a></span></label>
         <span class="em" id="agreeErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласие</span>
       </fieldset>
@@ -65,7 +66,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=20"></script>
+<script src="js/app.js?v=21"></script>
 <script>
 window.init = function () {
   var E = EP, CUT = 20, now = new Date(), h = now.getHours();
@@ -97,7 +98,10 @@ window.init = function () {
     });
   }
   mask(document.getElementById('phone')); mask(document.getElementById('rphone'));
-  document.getElementById('other').onchange = function () { document.getElementById('otherBox').hidden = !this.checked; };
+  document.getElementById('other').onchange = function () { var box = document.getElementById('otherBox'); box.hidden = !this.checked; if (!this.checked) box.querySelectorAll('.fld').forEach(function (f) { f.classList.remove('err'); }); };
+  /* почта для чека — только при оплате картой на сайте */
+  function payUi() { var on = document.querySelector('[name=pay]:checked').value === 'online', b = document.getElementById('emailBox'); b.hidden = !on; if (!on) b.classList.remove('err'); }
+  document.querySelectorAll('[name=pay]').forEach(function (r) { r.addEventListener('change', payUi); }); payUi();
   /* итог */
   window.onCart = function (t) {
     var c = E.cart();
@@ -111,7 +115,12 @@ window.init = function () {
   /* проверка и отправка */
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault(); var ok = true, first;
-    [['name', function (v) { return v.trim().length > 1; }], ['phone', function (v) { return v.replace(/\D/g, '').length === 11; }], ['street', function (v) { return v.trim().length > 4; }]].forEach(function (f) {
+    var checks = [['name', function (v) { return v.trim().length > 1; }], ['phone', function (v) { return v.replace(/\D/g, '').length === 11; }], ['street', function (v) { return v.trim().length > 4; }]];
+    var tel = function (v) { return v.replace(/\D/g, '').length === 11; };
+    /* заказ для другого человека: имя и телефон получателя обязательны */
+    if (document.getElementById('other').checked) checks.splice(2, 0, ['rname', function (v) { return v.trim().length > 1; }], ['rphone', tel]);
+    if (document.querySelector('[name=pay]:checked').value === 'online') checks.push(['email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }]);
+    checks.forEach(function (f) {
       var el = document.getElementById(f[0]), good = f[1](el.value); el.parentNode.classList.toggle('err', !good); if (!good) { ok = false; first = first || el; }
     });
     var ag = document.getElementById('agree').checked; document.getElementById('agreeErr').hidden = ag; if (!ag) { ok = false; first = first || document.getElementById('agree'); }

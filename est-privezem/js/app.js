@@ -105,7 +105,7 @@
       '<div><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика конфиденциальности</a></li></ul></div>' +
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '"><img src="img/d/i-phone.svg" alt="" width="22" height="22">' + PHONE + '</a>' +
       '<a href="#" onclick="return demo(\'Telegram\')"><img src="img/d/i-plane.svg" alt="" width="22" height="22">Написать в Telegram</a>' +
-      '<span><img src="img/d/i-clock.svg" alt="" width="22" height="22">' + T('Принимаем заказы ежедневно с 8:00 до 22:00, привозим в выбранный интервал') + '</span></div>' +
+      '<span><img src="img/d/i-clock.svg" alt="" width="22" height="22">' + T('Работаем ежедневно с 8:00 до 20:00. Заказ на сайте можно оформить в любое время: после 19:00 привезём на следующий день') + '</span></div>' +
       '</div></div><div class="ftr-bottom"><div class="wrap"><span>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<span class="ftr-ip">ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</span></span><span>Прототип подготовила Демина Галина. Разработка сайтов для малого бизнеса</span></div></div>';
     document.body.appendChild(f);
   }
