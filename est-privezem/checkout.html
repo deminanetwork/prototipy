@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -63,13 +63,25 @@
     </form>
     <aside class="summary" id="sum"></aside>
   </div>
+  <div class="cbar" id="cbar"><div class="cbar-sum"><small>Итого</small><b id="barSum"></b></div><button class="btn btn-terra" form="f" type="submit">Подтвердить заказ<i class="ti ti-check"></i></button></div>
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=21"></script>
+<script src="js/app.js?v=22"></script>
 <script>
 window.init = function () {
-  var E = EP, CUT = 20, now = new Date(), h = now.getHours();
+  var E = EP;
+  /* Время и дата — по Саратову (UTC+4), а не по часам устройства покупателя.
+     На настоящем сайте сервер дополнительно проверит интервал при приёме заказа. */
+  function saratovNow() {
+    try {
+      var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Saratov', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()), r = {};
+      f.forEach(function (x) { r[x.type] = +x.value; });
+      if (r.year && r.hour != null) return { y: r.year, m: r.month - 1, d: r.day, h: r.hour };
+    } catch (e) {}
+    var u = new Date(Date.now() + 4 * 3600e3); return { y: u.getUTCFullYear(), m: u.getUTCMonth(), d: u.getUTCDate(), h: u.getUTCHours() };
+  }
+  var sn = saratovNow(), h = sn.h, now = new Date(Date.UTC(sn.y, sn.m, sn.d));
   if (!E.totals().okMin) { location.replace('cart.html'); return; }
   /* район */
   function zones() { var z = E.zone(); document.getElementById('zones').innerHTML = ['jub', 'city'].map(function (id) { return '<label class="radio"><input type="radio" name="zone" value="' + id + '"' + (z === id ? ' checked' : '') + '><span class="r-main">' + E.ZONES[id].name + '<small>доставка ' + E.ZONES[id].price + ' ₽, от 2 000 ₽ бесплатно</small></span></label>'; }).join(''); }
@@ -79,8 +91,8 @@ window.init = function () {
   var SL = [['10', '10:00–14:00', '', 0, 13], ['16', '16:00–20:00', '', 0, 19]];
   var todayOk = h < SL[SL.length - 1][4];
   var dEl = document.getElementById('days'), sEl = document.getElementById('slots'), day = todayOk ? 'today' : 'tomorrow';
-  function fmt(d) { return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); }
-  var tm = new Date(now); tm.setDate(tm.getDate() + 1);
+  function fmt(d) { return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+  var tm = new Date(now); tm.setUTCDate(tm.getUTCDate() + 1);
   dEl.innerHTML = (todayOk ? '<label><input type="radio" name="day" value="today" checked><span>Сегодня<small>' + fmt(now) + '</small></span></label>' : '') +
     '<label><input type="radio" name="day" value="tomorrow"' + (todayOk ? '' : ' checked') + '><span>Завтра<small>' + fmt(tm) + '</small></span></label>';
   function slots() {
@@ -111,7 +123,13 @@ window.init = function () {
       '<div class="row total"><span>Итого</span><span>' + E.rub(t.total) + '</span></div>' +
       '<button class="btn btn-terra" form="f" type="submit">Подтвердить заказ<i class="ti ti-check"></i></button>' +
       '<a href="cart.html" style="text-align:center;font-size:14.5px;color:var(--green);font-weight:600">Вернуться в корзину</a>';
+    document.getElementById('barSum').textContent = E.rub(t.total);
   };
+  /* телефон и планшет: сумма и кнопка всегда под рукой, пока сводка внизу не видна */
+  var bar = document.getElementById('cbar');
+  var sumEl = document.getElementById('sum');
+  function barUi() { bar.classList.toggle('off', sumEl.getBoundingClientRect().top < innerHeight - 40); }
+  window.addEventListener('scroll', barUi, { passive: true }); window.addEventListener('resize', barUi); barUi();
   /* проверка и отправка */
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault(); var ok = true, first;
@@ -126,7 +144,11 @@ window.init = function () {
     var ag = document.getElementById('agree').checked; document.getElementById('agreeErr').hidden = ag; if (!ag) { ok = false; first = first || document.getElementById('agree'); }
     if (!ok) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     var t = E.totals(), pay = document.querySelector('[name=pay]:checked').value, sl = document.querySelector('[name=slot]:checked');
-    var o = { n: Math.floor(1000 + Math.random() * 9000), total: t.total, pay: pay, day: day === 'today' ? 'сегодня' : 'завтра', slot: !sl ? '' : 'в интервал ' + sl.nextElementSibling.firstChild.textContent };
+    var val = function (id) { return document.getElementById(id).value.trim(); }, other = document.getElementById('other').checked;
+    var addr = [E.ZONES[E.zone()].name === 'Юбилейный' ? 'Саратов, Юбилейный' : 'Саратов', val('street'), val('flat') && 'кв. ' + val('flat'), val('ent') && 'подъезд ' + val('ent'), val('floor') && 'этаж ' + val('floor'), val('code') && 'домофон ' + val('code')].filter(Boolean).join(', ');
+    var o = { n: Math.floor(1000 + Math.random() * 9000), total: t.total, del: t.del, pay: pay,
+      day: (day === 'today' ? 'Сегодня, ' + fmt(now) : 'Завтра, ' + fmt(tm)), slot: sl ? sl.nextElementSibling.firstChild.textContent : '',
+      name: val('name'), phone: val('phone'), rname: other ? val('rname') : '', rphone: other ? val('rphone') : '', addr: addr, comment: val('comment'), email: pay === 'online' ? val('email') : '' };
     try { sessionStorage.setItem('ep_last', JSON.stringify(o)); } catch (x) {}
     E.clear(); location.href = 'success.html?n=' + o.n;
   });

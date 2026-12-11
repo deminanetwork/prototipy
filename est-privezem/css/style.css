@@ -1272,3 +1272,35 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
   .mini b{min-height:2.5em;line-height:1.25}
   .mini>span:last-child{margin-top:auto}
 }
+
+/* уведомление с кнопкой «Вернуть» (удаление из корзины) */
+.toast-act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.12);color:var(--white);font:600 15px var(--f-body);white-space:nowrap;flex-shrink:0;cursor:pointer}
+.toast-act .ti{font-size:18px;color:inherit!important}
+.toast-act:hover,.toast-act:focus-visible{background:rgba(255,255,255,.22)}
+/* корзина: вернуться к покупкам */
+.cart-more{justify-self:start;margin-top:6px}
+.cart-more .ti{font-size:18px}
+/* оформление: сумма и кнопка внизу экрана на телефоне и планшете */
+.cbar{display:none}
+@media (max-width:1024px){
+  .cbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);box-shadow:0 -8px 24px -12px rgba(30,39,34,.25);transition:transform .25s ease-out}
+  .cbar.off{transform:translateY(110%)}
+  .cbar-sum{display:grid;line-height:1.15}
+  .cbar-sum small{font-size:13px;color:var(--muted)}
+  .cbar-sum b{font:700 21px var(--f-display);color:var(--green);white-space:nowrap}
+  .cbar .btn{flex:0 1 auto;padding:0 20px}
+  body:has(.cbar) .ftr{padding-bottom:100px}
+  body:has(.cbar) .toast{bottom:92px}
+}
+@media (max-width:360px){.cbar .btn{padding:0 14px;font-size:15px}.cbar .btn .ti{display:none}}
+@media (prefers-reduced-motion:reduce){.cbar{transition:none}}
+/* страница подтверждения: данные заказа */
+.order-sum{width:100%;max-width:520px;text-align:left}
+.order-sum dl{display:grid;background:var(--cream);border-radius:var(--r-lg);padding:4px 20px}
+.order-sum dl>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.order-sum dl>div:last-child{border:0}
+.order-sum dt{color:var(--muted)}
+.order-sum dd{font-weight:600;overflow-wrap:break-word}
+.order-sum dd small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.order-sum dd b{color:var(--green);font:700 19px var(--f-display)}
+@media (max-width:400px){.order-sum dl>div{grid-template-columns:1fr;gap:2px}.order-sum dl{padding:4px 16px}}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body data-page="catalog">
 <main class="wrap">
@@ -31,7 +31,7 @@
       <div class="toolbar">
         <form class="search" onsubmit="return false" role="search"><i class="ti ti-search" style="color:var(--sage);font-size:20px"></i><input type="search" id="q" placeholder="Найти товар" aria-label="Поиск по каталогу"></form>
         
-        <select id="sort" aria-label="Сортировка"><option value="">Сначала популярные</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По&nbsp;названию</option></select>
+        <select id="sort" aria-label="Сортировка"><option value="name">По&nbsp;названию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
       </div>
       <div class="toolbar" style="margin-top:-4px"><span class="found" id="found"></span><button class="reset" id="reset" hidden>Сбросить фильтры</button></div>
       <div class="grid g3" id="grid"></div>
@@ -41,11 +41,11 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=21"></script>
+<script src="js/app.js?v=22"></script>
 <script>
 window.init = function () {
   var E = EP, P = E.S.products, u = new URLSearchParams(location.search);
-  var st = { cat: u.get('cat') || '', q: u.get('q') || '', local: u.get('local') === '1', sort: '' };
+  var st = { cat: u.get('cat') || '', q: u.get('q') || '', local: u.get('local') === '1', sort: 'name' };
   var q = document.getElementById('q'), loc = document.getElementById('local'), sort = document.getElementById('sort');
   q.value = st.q; loc.checked = st.local;
   function cnt(c) { return P.filter(function (p) { return !c || p.cat === c; }).length; }
@@ -69,7 +69,7 @@ window.init = function () {
     document.getElementById('grid').innerHTML = list.map(E.card).join('');
     document.getElementById('empty').hidden = list.length > 0;
     document.getElementById('found').innerHTML = 'Найдено: <b>' + list.length + '</b>';
-    document.getElementById('reset').hidden = !(st.cat || st.q || st.local || st.sort);
+    document.getElementById('reset').hidden = !(st.cat || st.q || st.local || st.sort !== 'name');
     var t = st.cat ? E.catName[st.cat] : (st.local ? 'Местное' : 'Каталог');
     document.getElementById('title').textContent = t; document.getElementById('crumb').textContent = t;
     document.title = t + ' — есть привезём';
@@ -84,7 +84,7 @@ window.init = function () {
   q.addEventListener('input', function () { st.q = q.value; draw(); });
   loc.addEventListener('change', function () { st.local = loc.checked; draw(); });
   sort.addEventListener('change', function () { st.sort = sort.value; draw(); });
-  document.getElementById('reset').addEventListener('click', function () { st = { cat: '', q: '', local: false, sort: '' }; q.value = ''; loc.checked = false; sort.value = ''; draw(); });
+  document.getElementById('reset').addEventListener('click', function () { st = { cat: '', q: '', local: false, sort: 'name' }; q.value = ''; loc.checked = false; sort.value = 'name'; draw(); });
   draw();
 };
 </script>

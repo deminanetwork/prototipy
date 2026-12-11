@@ -64,12 +64,30 @@
 
   /* ---------- уведомление ---------- */
   var tEl, tTimer;
+  /* link: false — без ссылки; { label, fn, icon } — кнопка действия (например, «Вернуть») */
   function toast(msg, link) {
     if (!tEl) { tEl = document.createElement('div'); tEl.className = 'toast'; tEl.setAttribute('role', 'status'); document.body.appendChild(tEl); }
-    tEl.innerHTML = '<i class="ti ti-circle-check"></i><span></span>' + (link === false ? '' : '<a href="cart.html">В корзину</a>');
+    var act = link && typeof link === 'object';
+    tEl.innerHTML = '<i class="ti ti-' + (act && link.icon ? link.icon : 'circle-check') + '"></i><span></span>' +
+      (act ? '<button type="button" class="toast-act"><i class="ti ti-arrow-back-up"></i>' + link.label + '</button>' : link === false ? '' : '<a href="cart.html">В корзину</a>');
     tEl.querySelector('span').textContent = msg;
+    if (act) tEl.querySelector('.toast-act').onclick = function () { tEl.classList.remove('show'); clearTimeout(tTimer); link.fn(); };
     requestAnimationFrame(function () { tEl.classList.add('show'); });
-    clearTimeout(tTimer); tTimer = setTimeout(function () { tEl.classList.remove('show'); }, 2600);
+    clearTimeout(tTimer); tTimer = setTimeout(function () { tEl.classList.remove('show'); }, act ? 6000 : 2600);
+  }
+  /* удалить строку корзины с возможностью вернуть её на то же место */
+  function remove(k) {
+    var keys = Object.keys(cart), pos = keys.indexOf(k), q = cart[k], x = parseKey(k); if (pos < 0) return;
+    setQty(k, 0);
+    toast('Удалили: ' + lineName(x.p, x.v) + ' — ' + fmtQty(x.p, q), { label: 'Вернуть', icon: 'trash', fn: function () {
+      var n = {}, ks = Object.keys(cart); ks.splice(Math.min(pos, ks.length), 0, k);
+      ks.forEach(function (key) { n[key] = key === k ? (cart[k] || 0) + q : cart[key]; });
+      cart = n; save('ep_cart', cart); refresh();
+    } });
+  }
+  function clearAll(undo) {
+    var was = cart; cart = {}; save('ep_cart', cart); refresh();
+    if (undo && Object.keys(was).length) toast('Корзина очищена', { label: 'Вернуть', icon: 'trash', fn: function () { Object.keys(cart).forEach(function (k) { was[k] = (was[k] || 0) + cart[k]; }); cart = was; save('ep_cart', cart); refresh(); } });
   }
   window.demo = function (what) { toast((what || 'Эта функция') + ' — в прототипе не подключено', false); return false; };
 
@@ -139,7 +157,7 @@
 
   function card(p) {
     var badges = (p.local ? '<span class="badge badge-local"><i class="ti ti-plant-2"></i>Местное</span>' : '') + (p.tag ? '<span class="badge badge-tag">' + p.tag + '</span>' : '');
-    var vars = p.variants ? '<div class="vars" role="group" aria-label="Сорт">' + p.variants.map(function (v, i) { return '<button class="var' + (i ? '' : ' on') + '" data-v="' + i + '" aria-pressed="' + !i + '">' + v + '</button>'; }).join('') + '</div><span class="need" style="align-self:flex-start">Нужно от вас: названия сортов</span>' : '';
+    var vars = p.variants ? '<div class="vars" role="group" aria-label="Сорт">' + p.variants.map(function (v, i) { return '<button class="var' + (i ? '' : ' on') + '" data-v="' + i + '" aria-pressed="' + !i + '">' + v + '</button>'; }).join('') + '</div>' : '';
     return '<article class="card"><a class="pic" href="product.html?id=' + p.id + '">' + pic(p) + '<span class="badges">' + badges + '</span></a>' +
       '<div class="body"><h3 class="name"><a href="product.html?id=' + p.id + '">' + T(p.name) + '</a></h3><div class="sub">' + (p.sub ? T(p.sub) : '&nbsp;') + '</div>' + vars + '</div>' +
       '<div class="foot"><span class="price">' + p.price + '&nbsp;₽<small>' + unitLbl(p) + '</small></span><div data-buy="' + p.id + '"' + (p.variants ? ' data-v="0"' : '') + '></div></div></article>';
@@ -156,7 +174,7 @@
 
   window.EP = { S: S, byId: byId, catName: catName, cart: function () { return cart; }, totals: totals, setQty: setQty, inc: inc, add: add, keyOf: keyOf, parseKey: parseKey,
     fmtQty: fmtQty, oneLbl: oneLbl, pic: pic, rub: rub, unitLbl: unitLbl, lineName: lineName, card: card, renderBuy: renderBuy, toast: toast, refresh: refresh, T: T, ZONES: ZONES, FREE_FROM: FREE_FROM,
-    zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: function () { cart = {}; save('ep_cart', cart); refresh(); }, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
+    zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: clearAll, remove: remove, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
 
   header(); footer();
   /* ---------- крестик в строке поиска: быстро стереть запрос ---------- */

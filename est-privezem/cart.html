@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=41">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -21,15 +21,15 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=21"></script>
+<script src="js/app.js?v=22"></script>
 <script>
 window.init = function () {
   var E = EP, box = document.getElementById('box');
   window.onCart = draw;
-  document.getElementById('clear').onclick = function () { E.clear(); };
+  document.getElementById('clear').onclick = function () { E.clear(true); };
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-k]'); if (!b) return;
-    if (b.dataset.act === 'del') E.setQty(b.dataset.k, 0); else E.inc(b.dataset.k, +b.dataset.act);
+    if (b.dataset.act === 'del') E.remove(b.dataset.k); else E.inc(b.dataset.k, +b.dataset.act);
   });
   box.addEventListener('change', function (e) { if (e.target.name === 'zone') E.zone(e.target.value); });
   function draw(t) {
@@ -53,13 +53,14 @@ window.init = function () {
       : '<div class="progress" style="background:var(--sage-soft)"><span><i class="ti ti-gift" style="color:var(--terra)"></i> <b>Доставка бесплатная</b> — заказ больше 2&nbsp;000&nbsp;₽</span></div>';
     var warn = t.okMin ? '' : '<div class="warn"><i class="ti ti-info-circle"></i><span>Минимальный заказ — от&nbsp;900&nbsp;₽. Добавьте товаров ещё на&nbsp;' + Math.ceil(900 - t.sum).toLocaleString('ru-RU') + '&nbsp;₽, и&nbsp;можно оформлять.</span></div>';
     box.innerHTML = '<div class="cart-layout"><div class="lines">' + lines +
-      '<div class="note" style="margin-top:8px"><i class="ti ti-scale"></i><span>Взвешиваем точно. Небольшие отклонения в весе — в вашу пользу, поэтому сумма к оплате не вырастет.</span></div></div>' +
+      '<div class="note" style="margin-top:8px"><i class="ti ti-scale"></i><span>Взвешиваем точно. Небольшие отклонения в весе — в вашу пользу, поэтому сумма к оплате не вырастет.</span></div>' +
+      '<a class="btn btn-ghost btn-sm cart-more" href="catalog.html"><i class="ti ti-arrow-left"></i>Продолжить покупки</a></div>' +
       '<aside class="summary"><h2 class="h3">Ваш заказ</h2>' +
       '<div class="zone-pick" role="radiogroup" aria-label="Район доставки">' +
         '<label class="radio"><input type="radio" name="zone" value="jub"' + (z === 'jub' ? ' checked' : '') + '><span class="r-main">Юбилейный<small>доставка 99 ₽</small></span></label>' +
         '<label class="radio"><input type="radio" name="zone" value="city"' + (z === 'city' ? ' checked' : '') + '><span class="r-main">Другой район Саратова<small>доставка 199 ₽</small></span></label>' +
       '</div>' + prog +
-      '<div class="row"><span>Товары (' + t.count + ')</span><b>' + E.rub(t.sum) + '</b></div>' +
+      '<div class="row"><span>Позиций (' + t.count + ')</span><b>' + E.rub(t.sum) + '</b></div>' +
       '<div class="row"><span>Доставка</span><b>' + (t.del ? E.rub(t.del) : 'бесплатно') + '</b></div>' +
       '<div class="row total"><span>Итого</span><span>' + E.rub(t.total) + '</span></div>' + warn +
       '<a class="btn btn-terra" href="checkout.html"' + (t.okMin ? '' : ' aria-disabled="true" style="opacity:.45;pointer-events:none"') + '>Оформить заказ<i class="ti ti-arrow-right"></i></a>' +
