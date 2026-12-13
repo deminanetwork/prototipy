@@ -100,7 +100,7 @@
     h.innerHTML =
       '<div class="proto-bar"><b>Прототип</b> · заказы не отправляются</div>' +
       '<header class="hdr"><div class="wrap">' +
-      '<a class="logo" href="index.html" aria-label="есть привезём — на главную"><b>есть</b><span>привезём</span></a>' +
+      '<a class="logo logo-img" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo.svg?v=3" alt="есть привезём" width="277" height="81"></a>' +
       '<nav class="nav" aria-label="Главное меню">' + links + '</nav>' +
       '<div class="hdr-right">' +
       '<a class="hdr-phone" href="' + PHONE_HREF + '">' + PHONE + '<small>ежедневно 8:00–20:00</small></a>' +
@@ -118,7 +118,7 @@
   function footer() {
     var f = document.createElement('footer'); f.className = 'ftr';
     f.innerHTML = '<div class="wrap"><div class="ftr-grid">' +
-      '<div class="ftr-brand"><a class="logo" href="index.html"><b>есть</b><span>привезём</span></a><p>' + T('Овощи и фрукты с рынка') + '<br>' + T('с доставкой по Саратову') + '</p></div>' +
+      '<div class="ftr-brand"><a class="logo logo-img" href="index.html"><img src="img/logo.svg?v=3" alt="есть привезём" width="277" height="81" loading="lazy"></a><p>' + T('Овощи и фрукты с рынка') + '<br>' + T('с доставкой по Саратову') + '</p></div>' +
       '<div><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#faq">Вопросы и ответы</a></li></ul></div>' +
       '<div><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика конфиденциальности</a></li></ul></div>' +
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '"><img src="img/d/i-phone.svg" alt="" width="22" height="22">' + PHONE + '</a>' +

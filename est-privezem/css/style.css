@@ -1304,3 +1304,10 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 .order-sum dd small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
 .order-sum dd b{color:var(--green);font:700 19px var(--f-display)}
 @media (max-width:400px){.order-sum dl>div{grid-template-columns:1fr;gap:2px}.order-sum dl{padding:4px 16px}}
+
+/* логотип-картинка (примерка) */
+.logo-img{display:block;line-height:0}
+.logo-img img{display:block;height:46px;width:auto}
+.ftr .logo-img img{height:58px}
+@media (max-width:720px){.logo-img img{height:38px}}
+@media (max-width:360px){.logo-img img{height:33px}}
