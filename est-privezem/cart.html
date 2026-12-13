@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=42">
+<link rel="stylesheet" href="css/style.css?v=50">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -21,7 +21,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/app.js?v=31"></script>
 <script>
 window.init = function () {
   var E = EP, box = document.getElementById('box');
@@ -53,7 +53,7 @@ window.init = function () {
       : '<div class="progress" style="background:var(--sage-soft)"><span><i class="ti ti-gift" style="color:var(--terra)"></i> <b>Доставка бесплатная</b> — заказ больше 2&nbsp;000&nbsp;₽</span></div>';
     var warn = t.okMin ? '' : '<div class="warn"><i class="ti ti-info-circle"></i><span>Минимальный заказ — от&nbsp;900&nbsp;₽. Добавьте товаров ещё на&nbsp;' + Math.ceil(900 - t.sum).toLocaleString('ru-RU') + '&nbsp;₽, и&nbsp;можно оформлять.</span></div>';
     box.innerHTML = '<div class="cart-layout"><div class="lines">' + lines +
-      '<div class="note" style="margin-top:8px"><i class="ti ti-scale"></i><span>Взвешиваем точно. Небольшие отклонения в весе — в вашу пользу, поэтому сумма к оплате не вырастет.</span></div>' +
+      '<div class="note" style="margin-top:8px"><i class="ti ti-scale"></i><span>Взвешиваем точно. Небольшие отклонения в весе&nbsp;— в вашу пользу, поэтому сумма к оплате не вырастет.</span></div>' +
       '<a class="btn btn-ghost btn-sm cart-more" href="catalog.html"><i class="ti ti-arrow-left"></i>Продолжить покупки</a></div>' +
       '<aside class="summary"><h2 class="h3">Ваш заказ</h2>' +
       '<div class="zone-pick" role="radiogroup" aria-label="Район доставки">' +

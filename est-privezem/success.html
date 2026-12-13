@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=42">
+<link rel="stylesheet" href="css/style.css?v=50">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -30,7 +30,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/app.js?v=31"></script>
 <script>
 window.init = function () {
   var o = {}; try { o = JSON.parse(sessionStorage.getItem('ep_last') || '{}'); } catch (e) {}
@@ -39,7 +39,7 @@ window.init = function () {
   var pay = { online: 'Картой на сайте', card: 'Картой курьеру при получении', cash: 'Наличными курьеру при получении' };
   var payNote = { online: (o.email ? 'Чек придёт на ' + o.email + '. ' : '') + 'В настоящем магазине здесь откроется страница банка', card: 'Чек придёт по СМС', cash: 'Курьер выдаст бумажный чек' };
   if (!o.total) return;
-  document.getElementById('info').innerHTML = E.T('Проверьте, всё ли верно. Если нужно что-то поменять, позвоните нам: ') + '<a href="' + E.PHONE_HREF + '">' + E.PHONE.replace(/ /g, '&nbsp;') + '</a>';
+  document.getElementById('info').innerHTML = E.T('Проверьте, всё ли верно.') + '<br class="bd"> ' + E.T('Если есть вопросы, вы можете позвонить нам: ') + '<a href="' + E.PHONE_HREF + '">' + E.PHONE.replace(/ /g, '&nbsp;') + '</a>';
   function nw(t) { return '<span style="white-space:nowrap">' + esc(t) + '</span>'; }
   function row(k, v, s) { return '<div><dt>' + k + '</dt><dd>' + v + (s ? '<small>' + s + '</small>' : '') + '</dd></div>'; }
   var el = document.getElementById('osum');

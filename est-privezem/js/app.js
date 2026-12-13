@@ -117,14 +117,18 @@
   }
   function footer() {
     var f = document.createElement('footer'); f.className = 'ftr';
+    /* подвал по макету Figma (13.12.2026): логотип, 2 колонки ссылок, контакты; тёмная полоса — копирайт и реквизиты слева, автор справа */
+    f.className = 'ftr ftr2';
     f.innerHTML = '<div class="wrap"><div class="ftr-grid">' +
-      '<div class="ftr-brand"><a class="logo logo-img" href="index.html"><img src="img/logo.svg?v=3" alt="есть привезём" width="277" height="81" loading="lazy"></a><p>' + T('Овощи и фрукты с рынка') + '<br>' + T('с доставкой по Саратову') + '</p></div>' +
-      '<div><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#faq">Вопросы и ответы</a></li></ul></div>' +
-      '<div><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика конфиденциальности</a></li></ul></div>' +
-      '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '"><img src="img/d/i-phone.svg" alt="" width="22" height="22">' + PHONE + '</a>' +
-      '<a href="#" onclick="return demo(\'Telegram\')"><img src="img/d/i-plane.svg" alt="" width="22" height="22">Написать в Telegram</a>' +
-      '<span><img src="img/d/i-clock.svg" alt="" width="22" height="22">' + T('Работаем ежедневно с 8:00 до 20:00. Заказ на сайте можно оформить в любое время: после 19:00 привезём на следующий день') + '</span></div>' +
-      '</div></div><div class="ftr-bottom"><div class="wrap"><span>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<span class="ftr-ip">ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</span></span><span>Прототип подготовила Демина Галина. Разработка сайтов для малого бизнеса</span></div></div>';
+      '<div class="ftr-brand"><a class="ftr-logo" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo-ftr.svg?v=1" alt="есть привезём" width="208" height="60" loading="lazy"></a><p>' + T('Овощи и фрукты с рынка') + ' <br>' + T('с доставкой по Саратову') + '</p></div>' +
+      '<div class="ftr-col"><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#about">О нас</a></li></ul></div>' +
+      '<div class="ftr-col"><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика <span class="l2">конфиденциальности</span></a></li></ul></div>' +
+      '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '" aria-label="Позвонить: ' + PHONE + '"><img src="img/d/i-phone.svg" alt="" width="24" height="24">' + PHONE.replace('-', ' ').replace('-', ' ') + '</a>' +
+      '<a href="#" onclick="return demo(\'Telegram\')" aria-label="Написать нам в Telegram"><img src="img/d/i-plane.svg" alt="" width="24" height="24">Написать в Telegram</a>' +
+      '<a href="#" onclick="return demo(\'Max\')" aria-label="Написать нам в Max"><img src="img/d/i-max.svg?v=2" alt="" width="24" height="24">Написать в Max</a>' +
+      '<span><img src="img/d/i-clock.svg" alt="" width="24" height="24">' + '<span>' + T('Работаем ежедневно') + ' <br>' + T('с 8:00 до 20:00') + '</span></span></div>' +
+      '</div></div><div class="ftr-bottom"><div class="wrap"><p>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<br>ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</p>' +
+      '<p class="ftr-author">' + T('Дизайн и концепция: Демина Галина') + '<br>' + T('Разработка сайтов для малого бизнеса') + ' | <a href="#" onclick="return demo(\'Связаться\')" aria-label="Связаться с Галиной Деминой, разработчиком сайта">Связаться</a></p></div></div>';
     document.body.appendChild(f);
   }
   function refresh() {

@@ -1311,3 +1311,106 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 .ftr .logo-img img{height:58px}
 @media (max-width:720px){.logo-img img{height:38px}}
 @media (max-width:360px){.logo-img img{height:33px}}
+
+/* ===== подвал по макету Figma (13.12.2026) ===== */
+.ftr2>.wrap{padding-top:52px;padding-bottom:55px}
+.ftr2 .ftr-grid{grid-template-columns:minmax(0,1fr) 197px 224px 241px;grid-template-areas:"brand buy docs contacts";gap:0;row-gap:0}
+.ftr2 .ftr-grid>div{padding:0;border:0}
+.ftr2 .ftr-brand{grid-area:brand}
+.ftr2 .ftr-col:nth-child(2){grid-area:buy}
+.ftr2 .ftr-col:nth-child(3){grid-area:docs}
+.ftr2 .ftr-contacts{grid-area:contacts}
+.ftr-logo{display:block;width:max-content;line-height:0}
+.ftr-logo img{height:60px;width:auto}
+.ftr2 .ftr-brand p{margin-top:15px;padding-left:60px;font:300 16px/20px var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.ftr2 .ftr-col{margin-top:8px}
+.ftr2 .ftr-col .l2{display:block;line-height:18px}
+.ftr2 h4{font:600 16px/28px var(--f-display);letter-spacing:-.02em;color:var(--ink);margin:0 0 8px}
+.ftr2 ul{gap:0;font:500 14px/24px var(--f-body);letter-spacing:-.02em;color:var(--ink)}
+.ftr2 .ftr-contacts{margin-top:4px;gap:15px;font:500 14px/24px var(--f-body);letter-spacing:-.02em;color:var(--ink)}
+.ftr2 .ftr-contacts a,.ftr2 .ftr-contacts span{align-items:center;gap:22px}
+.ftr2 .ftr-contacts img{width:24px;height:24px}
+.ftr2 .ftr-contacts>span{align-items:flex-start;line-height:20px}
+.ftr2 .ftr-contacts>span>span{display:block}
+.ftr2 .ftr-phone{margin-bottom:1px}
+.ftr2 .ftr-phone{font:700 24px/28px var(--f-display);letter-spacing:-.02em;color:var(--green);gap:21px}
+.ftr2 .ftr-bottom{padding:32px 0 54px;background:var(--green);color:var(--white);font:500 14px/22px var(--f-body);letter-spacing:-.02em}
+.ftr2 .ftr-bottom .wrap{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:12px 32px}
+.ftr2 .ftr-author{text-align:right}
+.ftr2 .ftr-bottom a{color:inherit}
+.ftr2 .ftr-bottom a:hover{color:var(--white);text-decoration:underline}
+
+/* планшет: 2 колонки — логотип и контакты, под ними ссылки */
+@media (max-width:1024px){
+  .ftr2>.wrap{padding-top:48px;padding-bottom:48px}
+  .ftr2 .ftr-grid{grid-template-columns:1fr 1fr;grid-template-areas:"brand contacts" "buy docs";row-gap:36px;column-gap:32px}
+  .ftr2 .ftr-col,.ftr2 .ftr-contacts{margin-top:0}
+  .ftr2 .ftr-bottom{padding:28px 0 32px}
+  .ftr2 .ftr-bottom .wrap{flex-direction:column;gap:12px}
+  .ftr2 .ftr-author{text-align:left}
+}
+/* телефон: логотип, две колонки ссылок, контакты; тёмная полоса — строки друг под другом */
+@media (max-width:720px){
+  .ftr2>.wrap{padding-top:40px;padding-bottom:40px}
+  .ftr2 .ftr-grid{grid-template-columns:auto 1fr;grid-template-areas:"brand brand" "buy docs" "contacts contacts";row-gap:32px;column-gap:40px}
+  .ftr2 .ftr-grid>div+div{padding-top:0;border-top:0}
+}
+@media (max-width:360px){
+  .ftr2 .ftr-grid{column-gap:24px}
+  .ftr2 .ftr-phone{font-size:22px}
+}
+
+/* ===== правки 13.12.2026 (вторая волна) ===== */
+br.bm{display:none}
+@media (max-width:720px){br.bm{display:inline}}
+.sit-note .nl{display:block}
+@media (min-width:1025px){.sec-head .h2.h2-line{max-width:none;white-space:nowrap}}
+/* местный урожай на телефоне: цены на одной линии */
+@media (max-width:720px){.mini>span:last-child{margin-top:auto}}
+/* корзина на телефоне: фото крупнее, «Продолжить покупки» по центру */
+@media (max-width:720px){
+  .cart-more{justify-self:center}
+  .line{grid-template-columns:80px 1fr auto}
+  .line img,.line .lpic{width:80px;height:80px}
+}
+@media (max-width:400px){
+  .line{grid-template-columns:72px 1fr auto}
+  .line img,.line .lpic{width:72px;height:72px}
+}
+/* подвал на телефоне: телефон во всю ширину; ниже 2 столбца по линиям колонок ссылок — Telegram | Max; часы работы одной строкой */
+@media (max-width:720px){
+  .ftr2 .ftr-grid{column-gap:24px}
+  .ftr2 .ftr-contacts{display:grid;grid-template-columns:subgrid;row-gap:16px}
+  .ftr2 .ftr-contacts>*{grid-column:1/-1}
+  .ftr2 .ftr-contacts>a:nth-of-type(2){grid-column:1;grid-row:2}
+  .ftr2 .ftr-contacts>a:nth-of-type(3){grid-column:2;grid-row:2}
+  .ftr2 .ftr-contacts>a:not(.ftr-phone),.ftr2 .ftr-contacts>span{gap:10px;line-height:20px;align-items:center}
+  .ftr2 .ftr-contacts>span br{display:none}
+}
+/* «О нас» на телефоне: кнопка внизу блока поверх фото, отступ снизу = отступу сверху до «О нас» (28px) */
+@media (max-width:720px){
+  .about-in{position:static}
+  .about-in>*:not(.btn){position:relative;z-index:1}
+  .about .btn{position:absolute;left:22px;right:22px;bottom:28px;width:auto;margin:0;z-index:2}
+  .about-img{margin-top:-30px}
+}
+br.bmw{display:none}
+@media (min-width:421px) and (max-width:720px){br.bmw{display:inline}}
+br.bms{display:none}
+@media (min-width:361px) and (max-width:720px){br.bms{display:inline}}
+/* главная: подзаголовок справа, первая строка — на одной линии (по базовой линии) с первой строкой заголовка */
+@media (min-width:1025px){
+  .sec-head.sh-stack{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}
+  .sec-head.sh-stack>div{display:contents}
+  .sec-head.sh-stack .kicker{grid-column:1;grid-row:1;justify-self:start}
+  .sec-head.sh-stack .h2{grid-column:1;grid-row:2}
+  .sec-head.sh-stack>p{grid-column:2;grid-row:2;align-self:baseline;margin:0}
+}
+/* подвал на телефоне: логотип обычного размера, подпись одной строкой под ним, на 2px мельче */
+@media (max-width:720px){
+  .ftr2 .ftr-brand p{margin-top:12px;padding-left:0;font-size:13px;line-height:18px;white-space:nowrap}
+  .ftr2 .ftr-brand p br{display:none}
+}
+@media (max-width:360px){.ftr2 .ftr-brand p{font-size:12px;letter-spacing:-.03em}}
+/* оформление на телефоне: «Имя» и «Телефон» друг под другом */
+@media (max-width:720px){.fs .f2{grid-template-columns:1fr}}
