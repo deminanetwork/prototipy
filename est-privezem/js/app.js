@@ -122,7 +122,7 @@
     f.innerHTML = '<div class="wrap"><div class="ftr-grid">' +
       '<div class="ftr-brand"><a class="ftr-logo" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo-ftr.svg?v=1" alt="есть привезём" width="208" height="60" loading="lazy"></a><p>' + T('Овощи и фрукты с рынка') + ' <br>' + T('с доставкой по Саратову') + '</p></div>' +
       '<div class="ftr-col"><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#about">О нас</a></li></ul></div>' +
-      '<div class="ftr-col"><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика <span class="l2">конфиденциальности</span></a></li></ul></div>' +
+      '<div class="ftr-col"><h4>Документы</h4><ul><li><a href="oferta.html">Публичная оферта</a></li><li><a href="policy.html">Политика <span class="l2">конфиденциальности</span></a></li><li><a href="soglasie.html">Согласие <span class="l2">на&nbsp;обработку данных</span></a></li></ul></div>' +
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '" aria-label="Позвонить: ' + PHONE + '"><img src="img/d/i-phone.svg" alt="" width="24" height="24">' + PHONE.replace('-', ' ').replace('-', ' ') + '</a>' +
       /* 15.12.2026: вместо Telegram — почта магазина */
       '<a href="mailto:estprivezem@yandex.ru" aria-label="Написать на почту estprivezem@yandex.ru"><img src="img/d/i-mail.svg" alt="" width="24" height="24">estprivezem@yandex.ru</a>' +

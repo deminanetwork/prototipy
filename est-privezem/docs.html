@@ -9,28 +9,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=58">
 </head>
 <body data-page="docs">
 <main class="wrap">
   <div class="page-top"><nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>Документы</span></nav></div>
-  <article class="doc" id="oferta">
-    <span class="kicker">Документ</span>
-    <h1 class="h2">Публичная оферта</h1>
-    <p class="need">Здесь будет стандартная оферта на&nbsp;продажу товаров дистанционным способом. Продавец: ИП Мессауди Аднан, ИНН&nbsp;771399001310, ОГРНИП&nbsp;325645700062769.</p>
-    <p style="color:var(--muted)">Оферта описывает, как&nbsp;оформляется заказ, как&nbsp;считается вес и&nbsp;цена, как&nbsp;проходят доставка, оплата и&nbsp;возврат денег за&nbsp;позицию, которая не&nbsp;подошла при&nbsp;получении.</p>
-  </article>
-  <article class="doc" id="policy">
-    <span class="kicker">Документ</span>
-    <h2 class="h2">Политика конфиденциальности</h2>
-    <p class="need">Здесь будет стандартная политика обработки персональных данных. Перед&nbsp;запуском ИП подаёт уведомление в&nbsp;Роскомнадзор.</p>
-    <p style="color:var(--muted)">Какие данные собираем (имя, телефон, адрес, почта для&nbsp;чека при&nbsp;оплате на&nbsp;сайте), зачем (чтобы&nbsp;доставить заказ), где&nbsp;храним (на&nbsp;сервере в&nbsp;России) и&nbsp;как&nbsp;их&nbsp;удалить по&nbsp;запросу покупателя.</p>
-  </article>
+  <!-- 15.12.2026: оглавление документов; сами документы — oferta.html, policy.html, soglasie.html -->
+<article class="doc doc-full">
+<span class="kicker">Документы</span>
+<h1 class="h2">Документы магазина</h1>
+<p>Условия покупки и&nbsp;то, как&nbsp;мы обрабатываем данные покупателей.</p>
+<div class="doc-list">
+<a href="oferta.html"><span>Публичная оферта<small>Условия заказа, доставки, оплаты и&nbsp;возврата</small></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+<a href="policy.html"><span>Политика обработки персональных данных<small>Какие данные собираем, зачем и&nbsp;как&nbsp;храним</small></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+<a href="soglasie.html"><span>Согласие на&nbsp;обработку персональных данных<small>Даёте при&nbsp;оформлении заказа</small></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+</div>
+</article>
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=34"></script>
+<script src="js/app.js?v=35"></script>
 <script>
 window.init = function () {};
+/* старые ссылки docs.html#oferta и #policy ведут на отдельные страницы */
+if (location.hash === '#oferta') location.replace('oferta.html'); else if (location.hash === '#policy') location.replace('policy.html');
 </script>
 </body></html>

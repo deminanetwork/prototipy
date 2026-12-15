@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=58">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -60,8 +60,11 @@
         </div>
         <!-- 15.12.2026: почта для чека — в блоке оплаты, появляется при оплате картой на сайте и курьеру -->
         <div class="fld" id="emailBox"><label for="email">Почта для&nbsp;чека<span class="req" aria-hidden="true">*</span></label><input id="email" aria-required="true" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru"><span class="em">Укажите почту, на&nbsp;неё придёт чек об&nbsp;оплате</span></div>
-        <label class="check" id="agreeBox"><input type="checkbox" id="agree"><span>Соглашаюсь с <a href="docs.html#oferta" target="_blank">офертой</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных по <a href="docs.html#policy" target="_blank">политике конфиденциальности</a></span></label>
-        <span class="em" id="agreeErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласие</span>
+        <!-- 15.12.2026: две отдельные галочки — оферта и согласие на обработку ПД (152-ФЗ: согласие отдельно от других условий) -->
+        <label class="check" id="agreeBox"><input type="checkbox" id="agree"><span>Соглашаюсь с&nbsp;условиями <a href="oferta.html" target="_blank">публичной оферты</a><span class="req" aria-hidden="true">*</span></span></label>
+        <span class="em" id="agreeErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласиться с&nbsp;офертой</span>
+        <label class="check" id="pdBox"><input type="checkbox" id="pdAgree"><span>Даю <a href="soglasie.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> в&nbsp;соответствии с&nbsp;<a href="policy.html" target="_blank">политикой конфиденциальности</a><span class="req" aria-hidden="true">*</span></span></label>
+        <span class="em" id="pdErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласие на&nbsp;обработку данных</span>
         <p class="req-note"><span class="req" aria-hidden="true">*</span>&nbsp;— поля, обязательные для&nbsp;заполнения</p>
       </fieldset>
     </form>
@@ -71,7 +74,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=34"></script>
+<script src="js/app.js?v=35"></script>
 <script>
 window.init = function () {
   var E = EP;
@@ -116,6 +119,8 @@ window.init = function () {
   mask(document.getElementById('phone')); mask(document.getElementById('rphone'));
   document.getElementById('other').onchange = function () { var box = document.getElementById('otherBox'); box.hidden = !this.checked; if (!this.checked) box.querySelectorAll('.fld').forEach(function (f) { f.classList.remove('err'); }); };
   /* частный дом: квартира, подъезд, этаж и домофон не нужны */
+  /* ошибка у галочки пропадает, как только её отметили */
+  [['agree', 'agreeErr'], ['pdAgree', 'pdErr']].forEach(function (x) { document.getElementById(x[0]).addEventListener('change', function () { if (this.checked) document.getElementById(x[1]).hidden = true; }); });
   document.getElementById('house').onchange = function () { var b = document.getElementById('flatBox'); b.hidden = this.checked; if (this.checked) b.querySelectorAll('.fld').forEach(function (f) { f.classList.remove('err'); }); };
   /* почта для чека: обязательна при оплате картой (на сайте и курьеру), при наличных поле скрыто; поле стоит под способами оплаты */
   function cashPay() { return document.querySelector('[name=pay]:checked').value === 'cash'; }
@@ -151,6 +156,7 @@ window.init = function () {
       var el = document.getElementById(f[0]), good = f[1](el.value); el.parentNode.classList.toggle('err', !good); if (!good) { ok = false; first = first || el; }
     });
     var ag = document.getElementById('agree').checked; document.getElementById('agreeErr').hidden = ag; if (!ag) { ok = false; first = first || document.getElementById('agree'); }
+    var pd = document.getElementById('pdAgree').checked; document.getElementById('pdErr').hidden = pd; if (!pd) { ok = false; first = first || document.getElementById('pdAgree'); }
     if (!ok) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     var t = E.totals(), pay = document.querySelector('[name=pay]:checked').value, sl = document.querySelector('[name=slot]:checked');
     var val = function (id) { return document.getElementById(id).value.trim(); }, other = document.getElementById('other').checked;

@@ -1419,3 +1419,24 @@ br.bms{display:none}
 .req-note{font-size:13.5px;color:var(--muted)}
 .req-note .req{color:var(--terra)}
 #flatBox[hidden]{display:none}
+/* 15.12.2026: страницы документов (oferta, policy, soglasie — собираются scripts/build-docs.py) и оглавление docs.html */
+.doc-full{gap:14px;font-size:16.5px;line-height:1.6;color:var(--ink);margin-bottom:clamp(40px,6vw,80px)}
+.doc-full>p,.doc-full>ul{max-width:68ch}
+.doc-full h1{margin-bottom:-4px}
+.doc-full h2{font-size:20px;line-height:1.25;margin-top:18px}
+.doc-full ul{padding-left:1.2em;display:grid;gap:6px}
+.doc-full a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.doc-full a:hover{color:var(--terra)}
+.doc-date{font-size:14px;color:var(--muted)}
+.doc-req{padding:18px 20px;border-radius:16px;background:var(--cream,#F7F3EA)}
+.doc-other{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.doc-other span{width:100%;font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.doc-list{display:grid;gap:12px;margin-top:8px}
+.doc-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:16px;background:var(--cream,#F7F3EA);color:var(--green);font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
+.doc-list a:hover{color:var(--terra)}
+.doc-list a i{font-size:22px;flex-shrink:0}
+.doc-list small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+@media (max-width:720px){.doc-full{font-size:16px}.doc-full h2{font-size:18px}.doc-req{padding:14px 16px}}
+.check .req{color:var(--terra);margin-left:2px}
+/* 15.12.2026: в «Документах» три пункта по две строки — отступ между ними, чтобы не слипались */
+.ftr2 .ftr-col:nth-child(3) ul{row-gap:8px}
