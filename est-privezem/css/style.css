@@ -1440,3 +1440,6 @@ br.bms{display:none}
 .check .req{color:var(--terra);margin-left:2px}
 /* 15.12.2026: в «Документах» три пункта по две строки — отступ между ними, чтобы не слипались */
 .ftr2 .ftr-col:nth-child(3) ul{row-gap:8px}
+/* 15.12.2026: заголовок «Документы» в подвале — ссылка на оглавление docs.html */
+.ftr-col h4 a{color:inherit;text-decoration:none}
+/* при наведении — как у остальных ссылок подвала (.ftr a:hover) */
