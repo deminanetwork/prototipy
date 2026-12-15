@@ -356,8 +356,6 @@ button{cursor:pointer;border:0;background:none}
 .toast.show{transform:translate(-50%,0)}
 .toast .ti{color:var(--terra);font-size:22px}
 .toast a{color:var(--white);font-weight:600;text-decoration:underline;white-space:nowrap}
-.proto-bar{background:var(--ink);color:#C9D0C7;font-size:13px;text-align:center;padding:7px 16px}
-.proto-bar b{color:var(--cream)}
 
 /* появление при прокрутке (с запасным вариантом в JS) */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
@@ -508,7 +506,6 @@ body{font:500 16.5px/1.55 var(--f-body);background:var(--cream)}
 .btn .ti-arrow-right{font-size:18px}
 
 /* шапка */
-.proto-bar{background:var(--green);color:#D9DFD3}
 .hdr{background:rgba(247,243,234,.94)}
 .hdr .wrap{height:80px;gap:clamp(18px,3vw,48px)}
 .logo{font:700 22px/.92 var(--f-display);letter-spacing:-.035em}

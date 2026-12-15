@@ -46,7 +46,7 @@
   function unitLbl(p) { return p.unit === 'kg' ? '/кг' : '/' + U_ONE[p.u || 'шт']; }
   /* временная заглушка вместо фото: значок на плашке цвета раздела */
   var ICO_CAT = { fruits: 'apple', citrus: 'lemon-2', grapes: 'cherry', veg: 'salad', roots: 'carrot', greens: 'leaf' };
-  var ICO_ID = [[/^pomidor/, 'cherry'], [/^perec|^baklazhan/, 'pepper'], [/^kabachok|^tykva|^dynya/, 'melon'], [/^chesnok|^luk-(yalta|krasny|repchaty)/, 'seedling'],
+  var ICO_ID = [[/^pomidor/, 'cherry'], [/^perec|^baklazhan/, 'pepper'], [/^kabachok|^tykva|^dynya/, 'melon'], [/^chesnok|^luk-(yalta|krasny|repchaty)/, 'seeding'],
     [/^limon|^laim/, 'lemon'], [/^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel|^ukrop|^petrushka|^kinza|^rukkola|^shpinat|^lavrovy/, 'plant-2'], [/^shampinony|^veshenka/, 'mushroom']];
   function icoOf(p) { for (var i = 0; i < ICO_ID.length; i++) if (ICO_ID[i][0].test(p.id)) return ICO_ID[i][1]; return ICO_CAT[p.cat] || 'basket'; }
   // Настоящие фото товаров: img/t/<id>.jpg (квадрат 800 px). У кого фото нет — значок-заглушка.
@@ -118,7 +118,6 @@
     var links = nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('');
     var h = document.createElement('div');
     h.innerHTML =
-      '<div class="proto-bar"><b>Прототип</b> · заказы не отправляются</div>' +
       '<header class="hdr"><div class="wrap">' +
       '<a class="logo logo-img" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo.svg?v=3" alt="есть привезём" width="277" height="81"></a>' +
       '<nav class="nav" aria-label="Главное меню">' + links + '</nav>' +
