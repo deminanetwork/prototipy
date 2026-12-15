@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=59">
+<link rel="stylesheet" href="css/style.css?v=60">
 </head>
 <body data-page="catalog">
 <main class="wrap">
@@ -17,14 +17,14 @@
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span id="crumb">Каталог</span></nav>
     <div class="sec-head" style="margin:18px 0 26px">
       <div><span class="kicker">Сегодня на&nbsp;прилавке</span><h1 class="h2" id="title">Каталог</h1></div>
-      <p class="lead" style="max-width:44ch">Ассортимент и&nbsp;цены обновляем каждое утро. Весовой товар&nbsp;— с&nbsp;шагом 0,5 кг, заказ от&nbsp;900&nbsp;₽.</p>
+      <p class="lead" style="max-width:44ch">Ассортимент и&nbsp;цены обновляем каждое утро. Весовой товар&nbsp;— с&nbsp;шагом 0,5 кг, заказ от&nbsp;<span data-dlv="min">900&nbsp;₽</span>.</p>
     </div>
   </div>
   <div class="cat-layout">
     <aside class="filters" aria-label="Фильтры">
       <div><h4>Разделы</h4><div class="flist" id="flist" style="margin-top:12px"></div></div>
       <label class="toggle"><span><i class="ti ti-plant-2" style="color:var(--terra)"></i> Только местное</span><input type="checkbox" id="local"></label>
-      <div class="note" style="font-size:14px"><i class="ti ti-truck-delivery"></i><span>Бесплатная доставка от&nbsp;2&nbsp;000&nbsp;₽. По&nbsp;Юбилейному&nbsp;— 99&nbsp;₽, по&nbsp;городу&nbsp;— 199&nbsp;₽.</span></div>
+      <div class="note" style="font-size:14px"><i class="ti ti-truck-delivery"></i><span>Бесплатная доставка от&nbsp;<span data-dlv="free">2&nbsp;000&nbsp;₽</span>. По&nbsp;Юбилейному&nbsp;— <span data-dlv="jub">99&nbsp;₽</span>, по&nbsp;городу&nbsp;— <span data-dlv="city">199&nbsp;₽</span>.</span></div>
     </aside>
     <div>
       <div class="cat-chips" id="chips"></div>
@@ -41,7 +41,7 @@
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=36"></script>
+<script src="js/app.js?v=37"></script>
 <script>
 window.init = function () {
   var E = EP, P = E.S.products, u = new URLSearchParams(location.search);

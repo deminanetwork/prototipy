@@ -2,7 +2,27 @@
 (function () {
   var S = window.SHOP, T = window.typo || function (s) { return s; };
   var PHONE = '8 933 982-40-41', PHONE_HREF = 'tel:+79339824041';
-  var FREE_FROM = 2000, ZONES = { jub: { name: 'Юбилейный', price: 99 }, city: { name: 'Другой район Саратова', price: 199 } };
+  /* ===== Условия доставки — ЕДИНСТВЕННОЕ место, где их меняют. =====
+     Цифры на главной, в каталоге, на странице «Доставка и оплата», в корзине и при оформлении
+     берутся отсюда (в HTML они помечены data-dlv="…"). Оферту при изменениях правим отдельно. */
+  var DLV = {
+    free: 2000,                 /* бесплатная доставка от этой суммы, ₽ */
+    min: 900,                   /* минимальный заказ, ₽ */
+    jub: 99,                    /* доставка по Юбилейному, ₽ */
+    city: 199,                  /* доставка по другим районам Саратова, ₽ */
+    slots: [                    /* интервалы доставки и до скольки на них принимаем заказ на сегодня */
+      { from: '10:00', to: '14:00', until: '13:00' },
+      { from: '16:00', to: '20:00', until: '19:00' }
+    ]
+  };
+  var FREE_FROM = DLV.free, ZONES = { jub: { name: 'Юбилейный', price: DLV.jub }, city: { name: 'Другой район Саратова', price: DLV.city } };
+  function rubNb(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
+  function dlvText(k) {
+    var m = /^(slot|until)(\d)$/.exec(k);
+    if (m) { var sl = DLV.slots[m[2] - 1]; return sl ? (m[1] === 'slot' ? sl.from + '–' + sl.to : sl.until) : ''; }
+    return DLV[k] != null ? rubNb(DLV[k]) : '';
+  }
+  function fillDlv() { document.querySelectorAll('[data-dlv]').forEach(function (el) { var v = dlvText(el.getAttribute('data-dlv')); if (v) el.textContent = v; }); }
   var byId = {}; S.products.forEach(function (p) { byId[p.id] = p; });
   var catName = {}; S.cats.forEach(function (c) { catName[c.id] = c.name; });
 
@@ -45,8 +65,8 @@
       if (x.p.unit === 'kg') kg += q;
     });
     var del = count ? (sum >= FREE_FROM ? 0 : ZONES[zone].price) : 0;
-    /* минимальный заказ — 900 ₽ за товары, любые: весовые и штучные */
-    return { sum: sum, count: count, kg: kg, okMin: sum >= 900, min: 900, del: del, total: sum + del };
+    /* минимальный заказ — DLV.min за товары, любые: весовые и штучные */
+    return { sum: sum, count: count, kg: kg, okMin: sum >= DLV.min, min: DLV.min, del: del, total: sum + del };
   }
   function setQty(k, q) {
     var p = parseKey(k).p;
@@ -121,7 +141,7 @@
     f.className = 'ftr ftr2';
     f.innerHTML = '<div class="wrap"><div class="ftr-grid">' +
       '<div class="ftr-brand"><a class="ftr-logo" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo-ftr.svg?v=1" alt="есть привезём" width="208" height="60" loading="lazy"></a><p>' + T('Овощи и фрукты с рынка') + ' <br>' + T('с доставкой по Саратову') + '</p></div>' +
-      '<div class="ftr-col"><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#about">О нас</a></li></ul></div>' +
+      '<div class="ftr-col"><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#about">О нас</a></li></ul></div>' +
       '<div class="ftr-col"><h4><a href="docs.html">Документы</a></h4><ul><li><a href="oferta.html">Публичная оферта</a></li><li><a href="policy.html">Политика <span class="l2">конфиденциальности</span></a></li><li><a href="soglasie.html">Согласие <span class="l2">на&nbsp;обработку данных</span></a></li></ul></div>' +
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '" aria-label="Позвонить: ' + PHONE + '"><img src="img/d/i-phone.svg" alt="" width="24" height="24">' + PHONE.replace('-', ' ').replace('-', ' ') + '</a>' +
       /* 15.12.2026: вместо Telegram — почта магазина */
@@ -177,7 +197,7 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 2500);
   }
 
-  window.EP = { S: S, byId: byId, catName: catName, cart: function () { return cart; }, totals: totals, setQty: setQty, inc: inc, add: add, keyOf: keyOf, parseKey: parseKey,
+  window.EP = { DLV: DLV, dlvText: dlvText, rubNb: rubNb, S: S, byId: byId, catName: catName, cart: function () { return cart; }, totals: totals, setQty: setQty, inc: inc, add: add, keyOf: keyOf, parseKey: parseKey,
     fmtQty: fmtQty, oneLbl: oneLbl, pic: pic, rub: rub, unitLbl: unitLbl, lineName: lineName, card: card, renderBuy: renderBuy, toast: toast, refresh: refresh, T: T, ZONES: ZONES, FREE_FROM: FREE_FROM,
     zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: clearAll, remove: remove, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
 
@@ -194,5 +214,5 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () { if (window.init) window.init(); searchClear(); refresh(); reveal(); });
+  document.addEventListener('DOMContentLoaded', function () { fillDlv(); if (window.init) window.init(); searchClear(); refresh(); reveal(); });
 })();

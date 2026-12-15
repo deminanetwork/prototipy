@@ -9,27 +9,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@300;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/style.css?v=59">
+<link rel="stylesheet" href="css/style.css?v=60">
 </head>
 <body data-page="delivery">
 <main class="wrap">
   <div class="page-top">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>Доставка и&nbsp;оплата</span></nav>
-    <div class="sec-head" style="margin:18px 0 26px"><div><span class="kicker">Доставка и&nbsp;оплата</span><h1 class="h2">Привозим по&nbsp;всему Саратову в&nbsp;день заказа</h1></div><p class="lead" style="max-width:44ch">Своими курьерами, без&nbsp;посредников и&nbsp;служб доставки. Заказы принимаем каждый день с&nbsp;8:00 до&nbsp;20:00.</p></div>
+    <div class="sec-head" style="margin:18px 0 26px"><div><span class="kicker">Доставка и&nbsp;оплата</span><h1 class="h2">Доставляем по&nbsp;всему Саратову</h1></div><p class="lead" style="max-width:44ch">Своими курьерами, без&nbsp;посредников и&nbsp;служб доставки. Привозим каждый день, а&nbsp;заказ на&nbsp;сайте можно оформить в&nbsp;любое время, даже ночью.</p></div>
   </div>
   <div class="dp">
     <div class="panel">
       <h2 class="h3">Сколько стоит</h2>
       <div class="zones">
-        <div class="zone"><span>Юбилейный</span><b>99&nbsp;₽</b></div>
-        <div class="zone"><span>Другие районы Саратова</span><b>199&nbsp;₽</b></div>
-        <div class="zone free"><span>Заказ от&nbsp;2&nbsp;000&nbsp;₽&nbsp;— в&nbsp;любой район</span><b>Бесплатно</b></div>
+        <div class="zone"><span>Юбилейный</span><b><span data-dlv="jub">99&nbsp;₽</span></b></div>
+        <div class="zone"><span>Другие районы Саратова</span><b><span data-dlv="city">199&nbsp;₽</span></b></div>
+        <div class="zone free"><span>Заказ от&nbsp;<span data-dlv="free">2&nbsp;000&nbsp;₽</span>&nbsp;— в&nbsp;любой район</span><b>Бесплатно</b></div>
       </div>
       <h2 class="h3">Когда&nbsp;привезём</h2>
-      <div class="slots"><span class="slot">10:00–14:00</span><span class="slot">16:00–20:00</span></div>
-      <p style="margin-top:14px;font-size:15px;color:var(--muted)">Заказ на&nbsp;сегодня принимаем: в&nbsp;утренний интервал&nbsp;— до&nbsp;13:00, в&nbsp;вечерний&nbsp;— до&nbsp;19:00. Заказы, оформленные после&nbsp;19:00, привозим на&nbsp;следующий день. <span class="need">Нужно от&nbsp;вас: подтвердить время</span></p>
+      <p class="when-lead">Каждый день в&nbsp;два интервала:</p>
+      <div class="slots"><span class="slot"><span data-dlv="slot1">10:00–14:00</span></span><span class="slot"><span data-dlv="slot2">16:00–20:00</span></span></div>
+      <div class="when" role="table" aria-label="Когда привезём заказ">
+        <div class="when-row when-head" role="row"><span role="columnheader">Оформили заказ</span><span role="columnheader">Привезём</span></div>
+        <div class="when-row" role="row"><span role="cell">до&nbsp;<span data-dlv="until1">13:00</span></span><span role="cell"><b>сегодня</b>, в&nbsp;любой интервал</span></div>
+        <div class="when-row" role="row"><span role="cell">с&nbsp;<span data-dlv="until1">13:00</span> до&nbsp;<span data-dlv="until2">19:00</span></span><span role="cell"><b>сегодня</b>, <span data-dlv="slot2">16:00–20:00</span></span></div>
+        <div class="when-row" role="row"><span role="cell">после&nbsp;<span data-dlv="until2">19:00</span></span><span role="cell"><b>завтра</b>, в&nbsp;любой интервал</span></div>
+      </div>
+      <p class="when-note">Сайт принимает заказы круглосуточно. Интервал выберете при&nbsp;оформлении: сайт сам покажет, какие из&nbsp;них ещё доступны.</p>
       <h2 class="h3" style="margin-top:28px">Минимальный заказ</h2>
-      <p style="margin-top:10px;color:var(--muted)">Минимальный заказ&nbsp;— от&nbsp;900&nbsp;₽. Это касается любых товаров на&nbsp;сайте: можно собрать из&nbsp;весовых и&nbsp;штучных.</p>
+      <p style="margin-top:10px;color:var(--muted)">Минимальный заказ&nbsp;— от&nbsp;<span data-dlv="min">900&nbsp;₽</span>. Это касается любых товаров на&nbsp;сайте: можно собрать из&nbsp;весовых и&nbsp;штучных.</p>
     </div>
     <div class="panel">
       <h2 class="h3">Как&nbsp;оплатить</h2>
@@ -42,9 +49,9 @@
       <div class="note" style="margin-top:18px"><i class="ti ti-scale"></i><span>Взвешиваем точно, с&nbsp;шагом 0,5&nbsp;кг. Небольшие отклонения в&nbsp;весе&nbsp;— в&nbsp;вашу пользу.</span></div>
     </div>
   </div>
-  <div class="final" style="margin-top:16px"><div><h2 class="h2">Можно выбирать</h2><p>Сегодня на&nbsp;прилавке хурма, мандарины, гранат и&nbsp;местные овощи.</p></div><div class="final-actions"><a class="btn btn-light" href="catalog.html"><i class="ti ti-basket"></i>Перейти в&nbsp;каталог</a></div></div>
+  <div class="how-cta dp-cta"><a class="btn btn-green" href="catalog.html">Перейти в&nbsp;каталог<i class="ti ti-arrow-right"></i></a></div>
 </main>
 <script src="js/typo.js"></script>
 <script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=36"></script>
+<script src="js/app.js?v=37"></script>
 </body></html>
