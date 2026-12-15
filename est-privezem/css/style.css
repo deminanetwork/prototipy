@@ -1382,8 +1382,7 @@ br.bm{display:none}
   .ftr2 .ftr-grid{column-gap:24px}
   .ftr2 .ftr-contacts{display:grid;grid-template-columns:subgrid;row-gap:16px}
   .ftr2 .ftr-contacts>*{grid-column:1/-1}
-  .ftr2 .ftr-contacts>a:nth-of-type(2){grid-column:1;grid-row:2}
-  .ftr2 .ftr-contacts>a:nth-of-type(3){grid-column:2;grid-row:2}
+  /* 15.12.2026: Telegram заменён почтой — адрес длинный, контакты идут одним столбцом */
   .ftr2 .ftr-contacts>a:not(.ftr-phone),.ftr2 .ftr-contacts>span{gap:10px;line-height:20px;align-items:center}
   .ftr2 .ftr-contacts>span br{display:none}
 }
@@ -1414,3 +1413,9 @@ br.bms{display:none}
 @media (max-width:360px){.ftr2 .ftr-brand p{font-size:12px;letter-spacing:-.03em}}
 /* оформление на телефоне: «Имя» и «Телефон» друг под другом */
 @media (max-width:720px){.fs .f2{grid-template-columns:1fr}}
+/* 15.12.2026: звёздочка у обязательных полей оформления */
+.fld label .req{color:var(--terra);margin-left:3px}
+/* 15.12.2026: расшифровка звёздочки внизу формы; блок квартиры прячется для частного дома */
+.req-note{font-size:13.5px;color:var(--muted)}
+.req-note .req{color:var(--terra)}
+#flatBox[hidden]{display:none}

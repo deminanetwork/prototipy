@@ -124,11 +124,12 @@
       '<div class="ftr-col"><h4>Покупателям</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="delivery.html">Доставка</a></li><li><a href="index.html#how">Как заказать</a></li><li><a href="index.html#about">О нас</a></li></ul></div>' +
       '<div class="ftr-col"><h4>Документы</h4><ul><li><a href="docs.html#oferta">Публичная оферта</a></li><li><a href="docs.html#policy">Политика <span class="l2">конфиденциальности</span></a></li></ul></div>' +
       '<div class="ftr-contacts"><a class="ftr-phone" href="' + PHONE_HREF + '" aria-label="Позвонить: ' + PHONE + '"><img src="img/d/i-phone.svg" alt="" width="24" height="24">' + PHONE.replace('-', ' ').replace('-', ' ') + '</a>' +
-      '<a href="#" onclick="return demo(\'Telegram\')" aria-label="Написать нам в Telegram"><img src="img/d/i-plane.svg" alt="" width="24" height="24">Написать в Telegram</a>' +
-      '<a href="#" onclick="return demo(\'Max\')" aria-label="Написать нам в Max"><img src="img/d/i-max.svg?v=2" alt="" width="24" height="24">Написать в Max</a>' +
+      /* 15.12.2026: вместо Telegram — почта магазина */
+      '<a href="mailto:estprivezem@yandex.ru" aria-label="Написать на почту estprivezem@yandex.ru"><img src="img/d/i-mail.svg" alt="" width="24" height="24">estprivezem@yandex.ru</a>' +
+      '<a href="https://max.ru/u/f9LHodD0cOIJTFnWbd7SIg2j_UZ2tb7-9BOVOWT37tdPm3bSm43W_0sk2X4" target="_blank" rel="noopener" aria-label="Написать нам в Max"><img src="img/d/i-max.svg?v=2" alt="" width="24" height="24">Написать в Max</a>' +
       '<span><img src="img/d/i-clock.svg" alt="" width="24" height="24">' + '<span>' + T('Работаем ежедневно') + ' <br>' + T('с 8:00 до 20:00') + '</span></span></div>' +
       '</div></div><div class="ftr-bottom"><div class="wrap"><p>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<br>ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</p>' +
-      '<p class="ftr-author">' + T('Дизайн и концепция: Демина Галина') + '<br>' + T('Разработка сайтов для малого бизнеса') + ' | <a href="#" onclick="return demo(\'Связаться\')" aria-label="Связаться с Галиной Деминой, разработчиком сайта">Связаться</a></p></div></div>';
+      '<p class="ftr-author">' + T('Дизайн и концепция: Демина Галина') + '<br>' + T('Разработка сайтов для малого бизнеса') + ' | <a href="https://max.ru/u/f9LHodD0cOKa2oZi3aFarRpERZUPLZE7DoZc4hu9olXZsDVdNzn-KZkjNz0" target="_blank" rel="noopener" aria-label="Связаться с Галиной Деминой, разработчиком сайта">Связаться</a></p></div></div>';
     document.body.appendChild(f);
   }
   function refresh() {
