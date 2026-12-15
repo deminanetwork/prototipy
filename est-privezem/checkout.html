@@ -63,6 +63,8 @@
         <span class="em" id="agreeErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласиться с&nbsp;офертой</span>
         <label class="check" id="pdBox"><input type="checkbox" id="pdAgree"><span>Даю <a href="soglasie.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> в&nbsp;соответствии с&nbsp;<a href="policy.html" target="_blank">политикой конфиденциальности</a><span class="req" aria-hidden="true">*</span></span></label>
         <span class="em" id="pdErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласие на&nbsp;обработку данных</span>
+        <span class="em" id="sendErr" role="alert" style="color:#C0392B;font-size:15px" hidden></span>
+        <input type="text" id="sayt" name="sayt" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="req-note"><span class="req" aria-hidden="true">*</span>&nbsp;— поля, обязательные для&nbsp;заполнения</p>
       </fieldset>
     </form>
@@ -163,8 +165,31 @@ window.init = function () {
     var o = { n: Math.floor(1000 + Math.random() * 9000), total: t.total, del: t.del, pay: pay,
       day: (day === 'today' ? 'Сегодня, ' + fmt(now) : 'Завтра, ' + fmt(tm)), slot: sl ? sl.nextElementSibling.firstChild.textContent : '',
       name: val('name'), phone: val('phone'), rname: other ? val('rname') : '', rphone: other ? val('rphone') : '', addr: addr, comment: val('comment'), email: pay === 'cash' ? '' : val('email') };
-    try { sessionStorage.setItem('ep_last', JSON.stringify(o)); } catch (x) {}
-    E.clear(); location.href = 'success.html?n=' + o.n;
+    /* 15.12.2026: заказ уходит на сервер (zayavka.php): сохраняется на хостинге, копии — в Max и на почту */
+    var PAYN = { online: 'Картой на сайте', card: 'Картой курьеру', cash: 'Наличными курьеру' }, c = E.cart();
+    var fd = new FormData();
+    [['name', o.name], ['phone', o.phone], ['poluchatel', o.rname], ['tel_poluchatelya', o.rphone], ['adres', o.addr],
+     ['kogda', o.day + (o.slot ? ', ' + o.slot : '')], ['comment', o.comment], ['email', o.email], ['oplata', PAYN[pay]],
+     ['sostav', Object.keys(c).map(function (k) { var x = E.parseKey(k); return '• ' + E.lineName(x.p, x.v) + ' · ' + E.fmtQty(x.p, c[k]) + ' — ' + E.rub(x.p.price * c[k]); }).join('\n')],
+     ['dostavka', E.ZONES[E.zone()].name + ', ' + (t.del ? E.rub(t.del) : 'бесплатно')], ['summa', E.rub(t.total)],
+     ['consent', 'on'], ['sayt', document.getElementById('sayt').value], ['forma', 'Заказ'], ['stranica', location.href]
+    ].forEach(function (x) { if (x[1]) fd.append(x[0], x[1]); });
+    var btns = document.querySelectorAll('button[form=f]'), errEl = document.getElementById('sendErr');
+    btns.forEach(function (b) { b.disabled = true; }); errEl.hidden = true;
+    fetch('zayavka.php', { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw j;
+        o.n = j.n;
+        try { sessionStorage.setItem('ep_last', JSON.stringify(o)); } catch (x) {}
+        E.clear(); location.href = 'success.html?n=' + o.n;
+      })
+      .catch(function (j) {
+        btns.forEach(function (b) { b.disabled = false; });
+        errEl.innerHTML = (j && j.err === 'limit' ? 'Слишком много заказов подряд. Подождите 10&nbsp;минут или&nbsp;позвоните нам: ' : 'Не&nbsp;получилось отправить заказ. Попробуйте ещё раз или&nbsp;позвоните нам: ') +
+          '<a href="' + E.PHONE_HREF + '">' + E.PHONE + '</a>';
+        errEl.hidden = false; errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
   });
   document.querySelectorAll('.fld input').forEach(function (el) { el.addEventListener('input', function () { el.parentNode.classList.remove('err'); }); });
 };

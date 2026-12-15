@@ -1,0 +1,6 @@
+# Пароль к списку заявок: пробрасываем заголовок авторизации в PHP (FastCGI сам его не передаёт)
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+Options -Indexes
