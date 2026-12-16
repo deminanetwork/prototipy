@@ -98,7 +98,14 @@
       const d = await fetch('api.php?a=me', { credentials: 'same-origin' }).then(r => r.json());
       S.user = d.user; S.csrf = d.csrf; S.cfg = d.config; S.needsSetup = d.needsSetup;
     } catch (e) { app.textContent = 'Не удалось связаться с сервером.'; return; }
+    if (goNext()) return;
     if (!quiet) render();
+  }
+  /* «есть привезём»: со страницы заказов приходят на вход с ?next=zayavki — после входа владельца возвращаем туда */
+  function goNext() {
+    if (!S.user || S.user.role !== 'owner' || new URLSearchParams(location.search).get('next') !== 'zayavki') return false;
+    location.replace('../zayavki/');
+    return true;
   }
 
   function viewLogin() {
@@ -113,6 +120,7 @@
       try {
         const d = await api(setup ? 'setup' : 'login', { body: b });
         S.user = d.user; S.csrf = d.csrf; S.cfg = d.config; S.needsSetup = false;
+        if (goNext()) return;
         if (!location.hash || location.hash === '#/') location.hash = '#/' + S.cfg.modules[0];
         render();
       } catch (ex) { err.textContent = ex.message; err.hidden = false; $('button', f).disabled = false; }
@@ -972,6 +980,32 @@
       el('div', {}, el('button', { class: 'btn', type: 'submit' }, 'Сменить пароль')));
     main.append(form);
   }
+
+  /* «Глаз» в полях пароля: показать или скрыть введённое (добавлено для «есть привезём»).
+     Срабатывает для любого поля пароля, которое появится на странице: вход, создание владельца, смена пароля, доступы. */
+  const EYE_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+  function addEyes(root) {
+    root.querySelectorAll('input[type="password"]:not([data-eye])').forEach(inp => {
+      inp.dataset.eye = '1';
+      const wrap = document.createElement('span'); wrap.className = 'pw';
+      inp.replaceWith(wrap); wrap.append(inp);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pw__eye'; b.innerHTML = EYE_ON;
+      b.setAttribute('aria-label', 'Показать пароль'); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        b.innerHTML = show ? EYE_OFF : EYE_ON;
+        b.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
+        b.setAttribute('aria-pressed', String(show));
+        inp.focus();
+      });
+      wrap.append(b);
+    });
+  }
+  new MutationObserver(() => addEyes(document)).observe(document.body, { childList: true, subtree: true });
+  addEyes(document);
 
   boot().then(refreshNew);
 })();

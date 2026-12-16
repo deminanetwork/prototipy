@@ -7,30 +7,32 @@ $priv = require dirname(__DIR__) . '/zayavki-put.php';
 $cfg  = is_readable($priv . '/config.php') ? require $priv . '/config.php' : [];
 $saytName = (string)($cfg['site_name'] ?? 'сайта');
 
-$given = $_SERVER['PHP_AUTH_PW'] ?? '';
-if ($given === '') {
-    // FastCGI не заполняет PHP_AUTH_PW — берём пароль из заголовка Authorization (его пробрасывает .htaccess)
-    $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
-    if (stripos($auth, 'basic ') === 0) {
-        $pair = base64_decode(substr($auth, 6), true);
-        if ($pair !== false && str_contains($pair, ':')) $given = explode(':', $pair, 2)[1];
-    }
-}
-$hash = (string)($cfg['admin_pass_hash'] ?? '');
-if ($hash === '' || !password_verify((string)$given, $hash)) {
-    usleep(400000);
-    header('WWW-Authenticate: Basic realm="Zakazy", charset="UTF-8"');
-    header('HTTP/1.0 401 Unauthorized');
-    exit('Нужен пароль');
-}
+// 16.12.2026: вход — через кабинет (estprivezem.ru/admin/), только для роли «Владелец». Отдельного пароля больше нет.
+// Не вошёл — отправляем на вход в кабинет, после входа кабинет вернёт сюда. Менеджеру страница закрыта.
+require dirname(__DIR__) . '/admin/lib/boot.php';
+require dirname(__DIR__) . '/admin/lib/auth.php';
 header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store');
+header('X-Frame-Options: DENY');
+$kto = current_user();
+if (!$kto) {
+    header('Location: ../admin/?next=zayavki', true, 302);
+    exit;
+}
+if (($kto['role'] ?? '') !== 'owner') {
+    http_response_code(403);
+    header('Content-Type: text/html; charset=utf-8');
+    exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Заказы</title>'
+        . '<p style="font:17px/1.5 system-ui,sans-serif;max-width:480px;margin:15vh auto;padding:0 20px">Страница заказов доступна только владельцу магазина. '
+        . '<a href="../admin/">Вернуться в кабинет</a></p>');
+}
 umask(0077);
 
 // Отметки заказов: { "12": "done" | "cancel" }
 $stFile  = $priv . '/statusy.json';
 $statusy = is_readable($stFile) ? (json_decode((string)file_get_contents($stFile), true) ?: []) : [];
 $STATUS  = ['done' => 'Выполнен', 'cancel' => 'Отменён'];
-$token   = hash_hmac('sha256', 'statusy', $hash);  // защита формы: отметку можно поставить только с этой страницы
+$token   = hash_hmac('sha256', 'statusy', (string)$_SESSION['csrf']);  // защита формы: отметку можно поставить только с этой страницы
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $n = (int)($_POST['n'] ?? 0);
@@ -149,6 +151,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   .st button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
   .st button.on-done{background:var(--ok);border-color:var(--ok);color:#fff}
   .st button.on-cancel{background:var(--no);border-color:var(--no);color:#fff}
+  .nav-k{margin:0 0 10px;font-size:15px;color:var(--soft)}.nav-k a{color:inherit}
   .empty{background:var(--card);border-radius:16px;padding:28px;color:var(--soft)}
   @media(max-width:640px){.itog{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px;font-size:13px}.z-date{margin-left:0;width:100%}}
@@ -156,6 +159,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 </head>
 <body>
 <div class="wrap">
+  <p class="nav-k"><a href="../admin/">← Кабинет</a> · <?= $e((string)($kto['name'] ?? $kto['login'])) ?></p>
   <h1>Заказы с сайта</h1>
   <p class="sub"><?= $e($saytName) ?> · всего заказов: <?= count($zayavki) ?> · главная копия — на хостинге сайта в России</p>
   <div class="bar">
