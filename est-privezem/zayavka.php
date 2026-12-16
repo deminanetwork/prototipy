@@ -94,34 +94,19 @@ if ($komu !== '') {
     $zhurnal("mail zakaz $n " . ($ok ? 'ok' : 'FAIL'));
 }
 
-// Max: заказ целиком каждому получателю (владелец, курьеры). max_user — ID через запятую, max_chat — ID группового чата.
+// Max: заказ целиком каждому получателю (владелец, курьеры) с кнопками «Выполнен» / «Отменён».
+// max_user — ID через запятую, max_chat — ID группового чата. Нажатия кнопок принимает max-bot.php.
 // Max — российский сервис, данные не уходят за границу (политика, п. 5.3 и 6.4).
-// У api2 сертификат Минцифры: russian_trusted_root_ca.pem в закрытой папке.
 if (!empty($cfg['max_token'])) {
+    require_once __DIR__ . '/zayavki-max.php';
     $komuMax = [];
     foreach (array_filter(array_map('trim', explode(',', (string)($cfg['max_user'] ?? '')))) as $u) $komuMax[] = 'user_id=' . rawurlencode($u);
     foreach (array_filter(array_map('trim', explode(',', (string)($cfg['max_chat'] ?? '')))) as $c) $komuMax[] = 'chat_id=' . rawurlencode($c);
-    $ca = $priv . '/russian_trusted_root_ca.pem';
     $tekst = mb_substr('🛒 ' . $polnyTekst, 0, 3800) . "\n\nВсе заказы: $ssylka";
     foreach ($komuMax as $i => $to) {
         if ($i > 0) usleep(600000);  // Max: не чаще 2 сообщений в секунду
-        $ok = false;
-        foreach ([['https://platform-api2.max.ru', is_readable($ca) ? $ca : null], ['https://platform-api.max.ru', null]] as [$base, $caFile]) {
-            if ($base === 'https://platform-api2.max.ru' && !$caFile) continue;
-            $c = curl_init($base . '/messages?' . $to);
-            $opt = [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 12,
-                CURLOPT_HTTPHEADER => ['Authorization: ' . $cfg['max_token'], 'Content-Type: application/json'],
-                CURLOPT_POSTFIELDS => json_encode(['text' => $tekst], JSON_UNESCAPED_UNICODE)];
-            if ($caFile) $opt[CURLOPT_CAINFO] = $caFile;
-            curl_setopt_array($c, $opt);
-            $r = curl_exec($c);
-            $kod = (int)curl_getinfo($c, CURLINFO_HTTP_CODE);
-            curl_close($c);
-            $ok = $kod === 200;
-            if ($ok) break;
-            $zhurnal("max $to $base HTTP $kod " . mb_substr((string)$r, 0, 200));
-        }
-        $zhurnal("max $to zakaz $n " . ($ok ? 'ok' : 'FAIL'));
+        [$kod, $r] = maxZapros($cfg, $priv, 'POST', '/messages?' . $to, ['text' => $tekst, 'attachments' => maxKnopki($n, '')]);
+        $zhurnal("max $to zakaz $n " . ($kod === 200 ? 'ok' : "FAIL HTTP $kod " . mb_substr($r, 0, 200)));
     }
 }
 
