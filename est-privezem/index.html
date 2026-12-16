@@ -177,18 +177,19 @@
 </main>
 
 <script src="js/typo.js"></script>
-<script src="js/data.js?v=6"></script>
+<script src="js/data.php"></script>
+<script>window.SHOP || document.write('<script src="js/data.js"><\/script>')</script>
 <script src="js/app.js?v=38"></script>
 <script>
 window.init = function () {
   var E = EP, P = E.S.products;
-  var today = ['hurma-fakel','mandarin-mini-baby','granat-azer','hurma-korolek','pomidory-cherri-rf','aiva','tykva','golubika','pomidor-roza','kartofel-krasny'];
-  document.getElementById('today').innerHTML = today.map(function (id) { return E.card(E.byId[id]); }).join('');
+  /* «Сегодня на прилавке» — товары с отметкой «Показать на главной» в кабинете */
+  document.getElementById('today').innerHTML = P.filter(function (p) { return p.home && !p.soldOut; }).map(E.card).join('');
   document.querySelectorAll('[data-scroll]').forEach(function (b) { b.onclick = function () { var r = document.getElementById('today'); r.scrollBy({ left: +b.dataset.scroll * r.clientWidth * .75, behavior: 'smooth' }); }; });
   var cls = { fruits: 'c1 big', citrus: 'c5', grapes: 'c6', veg: 'c2 wide', roots: 'c4 wide', greens: 'c3 wide' };
   document.getElementById('cats').innerHTML = E.S.cats.map(function (c) {
     var n = P.filter(function (p) { return p.cat === c.id; }).length;
-    return '<a class="cat c-' + c.id + ' ' + cls[c.id] + ' rv" href="catalog.html?cat=' + c.id + '"><div><h3 class="h3">' + (c.short ? '<span class="nm-d">' + c.name + '</span><span class="nm-m">' + c.short + '</span>' : c.name) + '</h3><span class="cnt">' + n + ' ' + (n % 10 === 1 && n !== 11 ? 'товар' : (n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'товара' : 'товаров')) + '</span></div><span class="go"><i class="ti ti-arrow-up-right"></i></span>' + '<img class="cat-img" src="img/d/cat-' + c.id + '.webp" alt="" width="720" height="720" loading="lazy">' + '</a>';
+    return '<a class="cat c-' + c.id + ' ' + (cls[c.id] || 'c4 wide') + ' rv" href="catalog.html?cat=' + c.id + '"><div><h3 class="h3">' + (c.short ? '<span class="nm-d">' + c.name + '</span><span class="nm-m">' + c.short + '</span>' : c.name) + '</h3><span class="cnt">' + n + ' ' + (n % 10 === 1 && n !== 11 ? 'товар' : (n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'товара' : 'товаров')) + '</span></div><span class="go"><i class="ti ti-arrow-up-right"></i></span>' + (cls[c.id] ? '<img class="cat-img" src="img/d/cat-' + c.id + '.webp" alt="" width="720" height="720" loading="lazy">' : '') + '</a>';
   }).join('');
   document.getElementById('local').innerHTML = P.filter(function (p) { return p.local; }).slice(0, 6).map(function (p) {
     return '<a class="mini" href="product.html?id=' + p.id + '">' + E.pic(p) + '<b>' + E.T(p.name) + '</b><span>' + p.price + '&nbsp;₽' + E.unitLbl(p) + '</span></a>';

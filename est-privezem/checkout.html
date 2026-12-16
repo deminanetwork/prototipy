@@ -73,7 +73,8 @@
   <div class="cbar" id="cbar"><div class="cbar-sum"><small>Итого</small><b id="barSum"></b></div><button class="btn btn-terra" form="f" type="submit">Подтвердить заказ<i class="ti ti-check"></i></button></div>
 </main>
 <script src="js/typo.js"></script>
-<script src="js/data.js?v=6"></script>
+<script src="js/data.php"></script>
+<script>window.SHOP || document.write('<script src="js/data.js"><\/script>')</script>
 <script src="js/app.js?v=38"></script>
 <script>
 window.init = function () {
@@ -172,6 +173,7 @@ window.init = function () {
      ['kogda', o.day + (o.slot ? ', ' + o.slot : '')], ['comment', o.comment], ['email', o.email], ['oplata', PAYN[pay]],
      ['sostav', Object.keys(c).map(function (k) { var x = E.parseKey(k); return '• ' + E.lineName(x.p, x.v) + ' · ' + E.fmtQty(x.p, c[k]) + ' — ' + E.rub(x.p.price * c[k]); }).join('\n')],
      ['dostavka', E.ZONES[E.zone()].name + ', ' + (t.del ? E.rub(t.del) : 'бесплатно')], ['summa', E.rub(t.total)],
+     ['items', JSON.stringify(Object.keys(c).map(function (k) { return { id: E.parseKey(k).p.id, q: c[k] }; }))], ['zona', E.zone()],
      ['consent', 'on'], ['sayt', document.getElementById('sayt').value], ['forma', 'Заказ'], ['stranica', location.href]
     ].forEach(function (x) { if (x[1]) fd.append(x[0], x[1]); });
     var btns = document.querySelectorAll('button[form=f]'), errEl = document.getElementById('sendErr');
@@ -186,7 +188,7 @@ window.init = function () {
       })
       .catch(function (j) {
         btns.forEach(function (b) { b.disabled = false; });
-        errEl.innerHTML = (j && j.err === 'limit' ? 'Слишком много заказов подряд. Подождите 10&nbsp;минут или&nbsp;позвоните нам: ' : 'Не&nbsp;получилось отправить заказ. Попробуйте ещё раз или&nbsp;позвоните нам: ') +
+        errEl.innerHTML = j && j.msg ? E.T(j.msg) + '. Если не&nbsp;получается&nbsp;— позвоните нам: <a href="' + E.PHONE_HREF + '">' + E.PHONE + '</a>' : (j && j.err === 'limit' ? 'Слишком много заказов подряд. Подождите 10&nbsp;минут или&nbsp;позвоните нам: ' : 'Не&nbsp;получилось отправить заказ. Попробуйте ещё раз или&nbsp;позвоните нам: ') +
           '<a href="' + E.PHONE_HREF + '">' + E.PHONE + '</a>';
         errEl.hidden = false; errEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
       });

@@ -19,7 +19,8 @@
   </section>
 </main>
 <script src="js/typo.js"></script>
-<script src="js/data.js?v=6"></script>
+<script src="js/data.php"></script>
+<script>window.SHOP || document.write('<script src="js/data.js"><\/script>')</script>
 <script src="js/app.js?v=38"></script>
 <script>
 window.init = function () {
@@ -62,8 +63,11 @@ window.init = function () {
     document.querySelectorAll('#presets button').forEach(function (b) { b.classList.toggle('on', +b.dataset.q === qty); });
     var inc = E.cart()[k()];
     document.getElementById('buy').innerHTML = inc ? (inc === qty ? '<i class="ti ti-check"></i>В корзине · перейти' : '<i class="ti ti-refresh"></i>Изменить в корзине на ' + E.fmtQty(p, qty)) : '<i class="ti ti-shopping-bag-plus"></i>В корзину за ' + E.rub(p.price * qty);
-    document.getElementById('incart').innerHTML = inc ? 'Сейчас в корзине: ' + E.fmtQty(p, inc) + ' · <a href="cart.html" style="color:var(--green);font-weight:600">открыть корзину</a>' : 'Минимальный заказ — от 900 ₽, можно из разных товаров';
+    document.getElementById('incart').innerHTML = inc ? 'Сейчас в корзине: ' + E.fmtQty(p, inc) + ' · <a href="cart.html" style="color:var(--green);font-weight:600">открыть корзину</a>' : 'Минимальный заказ — от ' + E.rubNb(E.DLV.min) + ', можно из разных товаров';
   }
+  if (p.soldOut) {
+    document.querySelector('.buy-box').innerHTML = '<p class="sold-note"><b>Сейчас нет в наличии.</b> ' + E.T('Загляните позже или выберите похожее ниже.') + '</p>';
+  } else {
   document.getElementById('presets').onclick = function (e) { var b = e.target.closest('button'); if (b) { qty = +b.dataset.q; draw(); } };
   document.getElementById('minus').onclick = function () { qty = Math.max(mn, qty - stp); draw(); };
   document.getElementById('plus').onclick = function () { qty = qty + stp; draw(); };
@@ -72,11 +76,12 @@ window.init = function () {
     if (inc === qty) { location.href = 'cart.html'; return; }
     E.setQty(k(), qty); E.toast((inc ? 'Изменили: ' : 'Добавили: ') + E.lineName(p, v) + ' — ' + E.fmtQty(p, qty)); draw();
   };
+  }
   window.onVar = function (i) { v = i; qty = E.cart()[k()] || (isKg ? .5 : 1); draw(); };
   window.onCart = function () { if (document.getElementById('qv')) draw(); };
   var sim = E.S.products.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
   document.getElementById('similar').innerHTML = sim.map(E.card).join('');
-  draw();
+  if (!p.soldOut) draw();
 };
 </script>
 </body>

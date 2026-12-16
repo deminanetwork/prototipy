@@ -28,6 +28,20 @@ if (!is_dir($priv) || !is_writable($priv)) otvet(500, ['ok' => false, 'err' => '
 // Ловушка для ботов: невидимое поле, человек его не заполняет
 if (trim((string)($_POST['sayt'] ?? '')) !== '') otvet(200, ['ok' => true]);
 
+$s = static fn($v) => trim(mb_substr(str_replace(["\r", "\0"], '', (string)$v), 0, 4000));
+$name  = $s($_POST['name'] ?? '');
+$phone = $s($_POST['phone'] ?? '');
+if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) otvet(400, ['ok' => false, 'err' => 'fields']);
+if (($_POST['consent'] ?? '') === '') otvet(400, ['ok' => false, 'err' => 'consent']);
+if ($s($_POST['sostav'] ?? '') === '' && ($_POST['items'] ?? '') === '') otvet(400, ['ok' => false, 'err' => 'empty']);
+
+// Цены — с сервера, а не из браузера: состав, доставку и итог пересчитываем по каталогу из кабинета
+// (папка данных кабинета, shop-config.php). Скрытые товары и «нет в наличии» не принимаем.
+require __DIR__ . '/zayavka-ceny.php';
+$raschet = zakazRaschet((string)($_POST['items'] ?? ''), (string)($_POST['zona'] ?? ''));
+if (isset($raschet['err'])) otvet(400, ['ok' => false] + $raschet);
+if ($raschet) { $_POST['sostav'] = $raschet['sostav']; $_POST['dostavka'] = $raschet['dostavka']; $_POST['summa'] = $raschet['summa']; }
+
 // Не больше 5 заказов за 10 минут с одного адреса
 $ipKey = $priv . '/limit-' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $saytName), 0, 16);
 $now = time();
@@ -35,13 +49,6 @@ $hits = array_filter(is_readable($ipKey) ? array_map('intval', file($ipKey)) : [
 if (count($hits) >= 5) otvet(429, ['ok' => false, 'err' => 'limit']);
 $hits[] = $now;
 file_put_contents($ipKey, implode("\n", $hits));
-
-$s = static fn($v) => trim(mb_substr(str_replace(["\r", "\0"], '', (string)$v), 0, 4000));
-$name  = $s($_POST['name'] ?? '');
-$phone = $s($_POST['phone'] ?? '');
-if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 10) otvet(400, ['ok' => false, 'err' => 'fields']);
-if (($_POST['consent'] ?? '') === '') otvet(400, ['ok' => false, 'err' => 'consent']);
-if ($s($_POST['sostav'] ?? '') === '') otvet(400, ['ok' => false, 'err' => 'empty']);
 
 $polya = [];
 foreach ($NAZVANIYA as $k => $t) {

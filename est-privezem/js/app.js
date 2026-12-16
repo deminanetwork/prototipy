@@ -1,11 +1,13 @@
 /* «есть привезём» — общая логика прототипа: шапка, подвал, корзина, каталог. */
 (function () {
   var S = window.SHOP, T = window.typo || function (s) { return s; };
-  var PHONE = '8 933 982-40-41', PHONE_HREF = 'tel:+79339824041';
-  /* ===== Условия доставки — ЕДИНСТВЕННОЕ место, где их меняют. =====
+  /* телефон и часы работы меняются в кабинете (Настройки → Контакты), сюда приходят через js/data.php */
+  var CT = S.contacts || {}, PHONE = CT.phone || '8 933 982-40-41', PHONE_HREF = 'tel:' + (CT.tel || '+79339824041');
+  var OPEN = CT.open || '8:00', CLOSE = CT.close || '20:00';
+  /* ===== Условия доставки. Меняются в кабинете (Настройки), приходят в S.dlv; ниже — запасные значения. =====
      Цифры на главной, в каталоге, на странице «Доставка и оплата», в корзине и при оформлении
      берутся отсюда (в HTML они помечены data-dlv="…"). Оферту при изменениях правим отдельно. */
-  var DLV = {
+  var DLV = S.dlv || {
     free: 2000,                 /* бесплатная доставка от этой суммы, ₽ */
     min: 900,                   /* минимальный заказ, ₽ */
     jub: 99,                    /* доставка по Юбилейному, ₽ */
@@ -32,7 +34,7 @@
   function save(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var cart = load('ep_cart', {});
   /* убираем из корзины товары, которых больше нет в ассортименте */
-  Object.keys(cart).forEach(function (k) { if (!byId[k.split('|')[0]]) delete cart[k]; });
+  Object.keys(cart).forEach(function (k) { var p = byId[k.split('|')[0]]; if (!p || p.soldOut) delete cart[k]; });
   var zone = load('ep_zone', 'jub');
 
   /* ключ строки корзины: id или id|номер сорта */
@@ -50,9 +52,8 @@
     [/^limon|^laim/, 'lemon'], [/^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel|^ukrop|^petrushka|^kinza|^rukkola|^shpinat|^lavrovy/, 'plant-2'], [/^shampinony|^veshenka/, 'mushroom']];
   function icoOf(p) { for (var i = 0; i < ICO_ID.length; i++) if (ICO_ID[i][0].test(p.id)) return ICO_ID[i][1]; return ICO_CAT[p.cat] || 'basket'; }
   // Настоящие фото товаров: img/t/<id>.jpg (квадрат 800 px). У кого фото нет — значок-заглушка.
-  var PHOTO = { 'avokado': 1, 'aiva': 1, 'ananas-samolet': 1, 'ananas-kitai': 1, 'banany': 1, 'granat-azer': 1, 'granat-siriya': 1, 'granat-bez-kostochki': 1, 'grusha-krasnodar': 1, 'grusha-konferens': 1, 'inzhir': 1, 'kivi': 1, 'kivi-gold': 1, 'mango': 1, 'sliva': 1, 'hurma-fakel': 1, 'hurma-korolek': 1, 'yabloki-simirenko': 1, 'yabloki-fudzhi': 1, 'yabloki-aidared': 1, 'yabloki-gala': 1, 'yabloki-cherny-princ': 1, 'apelsin-turciya': 1, 'greipfrut': 1, 'kumkvat': 1, 'laim': 1, 'limon-uzb': 1, 'limon-turciya': 1, 'mandarin-mini-baby': 1, 'mandarin': 1, 'mandarin-turciya': 1, 'pomelo': 1, 'vinograd-kishmish': 1, 'vinograd-muskat': 1, 'vinograd-taifi': 1, 'vinograd-izabella': 1, 'vinograd-avatar': 1, 'golubika': 1, 'klubnika': 1, 'klyukva': 1, 'baklazhan': 1, 'baklazhan-rf': 1, 'brokkoli': 1, 'kabachok': 1, 'kapusta-bel': 1, 'kapusta-pekin': 1, 'kapusta-cvet': 1, 'luk-yalta': 1, 'luk-krasny': 1, 'luk-repchaty': 1, 'ogurcy': 1, 'perec-zhelt': 1, 'perec-zel': 1, 'perec-kras': 1, 'pomidor-roza': 1, 'pomidor-zhelt': 1, 'pomidor-uzb': 1, 'pomidor-flamingo': 1, 'pomidory-cherri-turciya': 1, 'pomidory-cherri-rf': 1, 'tykva': 1, 'chesnok': 1, 'shampinony': 1, 'kartofel-krasny': 1, 'kartofel-bely': 1, 'kartofel-myty': 1, 'kartofel-molodoi': 1, 'morkov': 1, 'morkov-mytaya': 1, 'svekla': 1, 'redis': 1, 'daikon': 1, 'imbir': 1, 'bazilik': 1, 'zelen-petrushka-ukrop': 1, 'zelen-miks': 1, 'kinza': 1, 'lavrovy-list': 1, 'luk-zel': 1, 'petrushka': 1, 'rukkola': 1, 'selderei': 1, 'ukrop': 1, 'shpinat': 1 };
   function pic(p, cls) {
-    if (PHOTO[p.id]) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="img/t/' + p.id + '.jpg?v=4" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
+    if (p.photo) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="' + p.photo + '?v=4" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
     return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>';
   }
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
@@ -75,6 +76,7 @@
   }
   function add(id, v, q) {
     var p = byId[id], k = keyOf(id, v);
+    if (!p || p.soldOut) return;
     var start = q || (p.unit === 'kg' ? .5 : 1);
     setQty(k, (cart[k] || 0) + (cart[k] ? (p.unit === 'kg' ? .5 : 1) : start));
     toast('Добавили: ' + lineName(p, v) + ' — ' + fmtQty(p, cart[k]));
@@ -122,7 +124,7 @@
       '<a class="logo logo-img" href="index.html" aria-label="есть привезём — на главную"><img src="img/logo.svg?v=3" alt="есть привезём" width="277" height="81"></a>' +
       '<nav class="nav" aria-label="Главное меню">' + links + '</nav>' +
       '<div class="hdr-right">' +
-      '<a class="hdr-phone" href="' + PHONE_HREF + '">' + PHONE + '<small>ежедневно 8:00–20:00</small></a>' +
+      '<a class="hdr-phone" href="' + PHONE_HREF + '">' + PHONE + '<small>ежедневно ' + OPEN + '–' + CLOSE + '</small></a>' +
       '<a class="cart-btn" href="cart.html" aria-label="Корзина"><i class="ti ti-shopping-bag"></i><span class="lbl">Корзина</span><span class="cnt">0</span></a>' +
       '<button class="icon-btn burger" aria-label="Меню" aria-expanded="false"><i class="ti ti-menu-2"></i></button>' +
       '</div></div></header>' +
@@ -146,7 +148,7 @@
       /* 15.12.2026: вместо Telegram — почта магазина */
       '<a href="mailto:estprivezem@yandex.ru" aria-label="Написать на почту estprivezem@yandex.ru"><img src="img/d/i-mail.svg" alt="" width="24" height="24">estprivezem@yandex.ru</a>' +
       '<a href="https://max.ru/u/f9LHodD0cOIJTFnWbd7SIg2j_UZ2tb7-9BOVOWT37tdPm3bSm43W_0sk2X4" target="_blank" rel="noopener" aria-label="Написать нам в Max"><img src="img/d/i-max.svg?v=2" alt="" width="24" height="24">Написать в Max</a>' +
-      '<span><img src="img/d/i-clock.svg" alt="" width="24" height="24">' + '<span>' + T('Работаем ежедневно') + ' <br>' + T('с 8:00 до 20:00') + '</span></span></div>' +
+      '<span><img src="img/d/i-clock.svg" alt="" width="24" height="24">' + '<span>' + T('Работаем ежедневно') + ' <br>' + T('с ' + OPEN + ' до ' + CLOSE) + '</span></span></div>' +
       '</div></div><div class="ftr-bottom"><div class="wrap"><p>' + T('© 2026 есть привезём. Доставка овощей и фруктов по Саратову') + '<br>ИП Мессауди Аднан · ИНН&nbsp;771399001310 · ОГРНИП&nbsp;325645700062769</p>' +
       '<p class="ftr-author">' + T('Дизайн и концепция: Демина Галина') + '<br>' + T('Разработка сайтов для малого бизнеса') + ' | <a href="https://max.ru/u/f9LHodD0cOKa2oZi3aFarRpERZUPLZE7DoZc4hu9olXZsDVdNzn-KZkjNz0" target="_blank" rel="noopener" aria-label="Связаться с Галиной Деминой, разработчиком сайта">Связаться</a></p></div></div>';
     document.body.appendChild(f);
@@ -161,6 +163,7 @@
   /* ---------- кнопка «в корзину» / шаговый счётчик ---------- */
   function renderBuy(el) {
     var id = el.dataset.buy, p = byId[id], v = el.dataset.v === undefined || el.dataset.v === '' ? null : +el.dataset.v, k = keyOf(id, v), q = cart[k];
+    if (p && p.soldOut) { el.innerHTML = '<span class="add sold">Нет в наличии</span>'; return; }
     el.innerHTML = q
       ? '<div class="step' + (el.dataset.light ? ' light' : '') + '"><button aria-label="Меньше" data-inc="-1"><i class="ti ti-minus"></i></button><output>' + fmtQty(p, q) + '</output><button aria-label="Больше" data-inc="1"><i class="ti ti-plus"></i></button></div>'
       : '<button class="add" data-add><i class="ti ti-plus"></i>' + oneLbl(p) + '</button>';
@@ -182,7 +185,7 @@
   function card(p) {
     var badges = (p.local ? '<span class="badge badge-local"><i class="ti ti-plant-2"></i>Местное</span>' : '') + (p.tag ? '<span class="badge badge-tag">' + p.tag + '</span>' : '');
     var vars = p.variants ? '<div class="vars" role="group" aria-label="Сорт">' + p.variants.map(function (v, i) { return '<button class="var' + (i ? '' : ' on') + '" data-v="' + i + '" aria-pressed="' + !i + '">' + v + '</button>'; }).join('') + '</div>' : '';
-    return '<article class="card"><a class="pic" href="product.html?id=' + p.id + '">' + pic(p) + '<span class="badges">' + badges + '</span></a>' +
+    return '<article class="card' + (p.soldOut ? ' is-sold' : '') + '"><a class="pic" href="product.html?id=' + p.id + '">' + pic(p) + '<span class="badges">' + badges + '</span></a>' +
       '<div class="body"><h3 class="name"><a href="product.html?id=' + p.id + '">' + T(p.name) + '</a></h3><div class="sub">' + (p.sub ? T(p.sub) : '&nbsp;') + '</div>' + vars + '</div>' +
       '<div class="foot"><span class="price">' + p.price + '&nbsp;₽<small>' + unitLbl(p) + '</small></span><div data-buy="' + p.id + '"' + (p.variants ? ' data-v="0"' : '') + '></div></div></article>';
   }
