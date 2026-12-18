@@ -39,7 +39,7 @@ $OPL = static function (?array $o): array {
     if (!$o) return ['', ''];
     $t = !empty($o['test']) ? ' (тест)' : '';
     return match ($o['status'] ?? '') {
-        'CONFIRMED' => ['pay-ok', 'Оплачен картой' . $t],
+        'CONFIRMED' => ['pay-ok', 'Оплачен онлайн' . $t],
         'REFUNDED' => ['pay-no', 'Деньги возвращены' . $t],
         'PARTIAL_REFUNDED' => ['pay-wait', 'Частичный возврат' . $t],
         'REJECTED', 'AUTH_FAIL', 'DEADLINE_EXPIRED', 'CANCELED', 'REVERSED', 'INIT_FAIL' => ['pay-no', 'Не оплачен' . $t],

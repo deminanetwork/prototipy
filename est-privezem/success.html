@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=62">
+<link rel="stylesheet" href="css/style.css?v=63">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -40,8 +40,8 @@ window.init = function () {
   var q = new URLSearchParams(location.search), ps = q.get('pay'), pk = q.get('k'), pn = q.get('n') || o.n;
   var pb = document.getElementById('paybox'), tel = '<a href="' + E.PHONE_HREF + '">' + E.PHONE.replace(/ /g, '&nbsp;') + '</a>';
   if (ps === 'ok') { pb.className = 'paybox ok'; pb.innerHTML = '<b>Оплата прошла</b>' + E.T('Кассовый чек придёт на почту, которую вы указали.'); }
-  else if (ps === 'fail' || ps === 'err') { pb.className = 'paybox warn'; pb.innerHTML = '<b>' + (ps === 'err' ? 'Не получилось открыть страницу оплаты' : 'Оплата не прошла') + '</b>' + E.T('Заказ всё равно принят. Можно оплатить ещё раз или наличными курьеру при получении.') +
-      (pk ? '<a class="btn btn-terra" href="oplata-snova.php?n=' + encodeURIComponent(pn) + '&k=' + encodeURIComponent(pk) + '">Оплатить картой ещё раз</a>' : ''); }
+  else if (ps === 'fail' || ps === 'err') { pb.className = 'paybox warn'; pb.innerHTML = '<b>' + (ps === 'err' ? 'Не получилось открыть страницу оплаты' : 'Оплата не прошла') + '</b>' + E.T('Заказ всё равно принят. Оплатите ещё раз по кнопке ниже или позвоните нам.') +
+      (pk ? '<a class="btn btn-terra" href="oplata-snova.php?n=' + encodeURIComponent(pn) + '&k=' + encodeURIComponent(pk) + '">Оплатить ещё раз</a>' : ''); }
   else if (ps === 'net') { pb.className = 'paybox warn'; pb.innerHTML = '<b>Ссылка на оплату устарела</b>' + E.T('Заказ принят. Позвоните нам, и мы подскажем, как оплатить: ') + tel; }
   pb.hidden = !ps;
   var payNote = { online: ps === 'ok' ? (o.email ? 'Оплачено. Чек придёт на ' + o.email : 'Оплачено. Чек придёт на почту') : (ps ? 'Не оплачено' : (o.email ? 'Чек придёт на ' + o.email + '. ' : '') + 'Мы позвоним, чтобы подтвердить оплату'), card: (o.email ? 'Чек придёт на ' + o.email : 'Чек придёт на указанную почту'), cash: 'Курьер выдаст бумажный чек' };
