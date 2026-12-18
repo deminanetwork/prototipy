@@ -78,6 +78,16 @@ fflush($fh);
 flock($fh, LOCK_UN);
 fclose($fh);
 
+// 18.12.2026: оплата картой на сайте (Т-Банк). Включается, когда владелец заполнил данные терминала
+// на странице /zayavki/oplata.php. Платёж создаётся на сумму, пересчитанную сервером, с кассовым чеком.
+// Если банк не ответил, заказ всё равно принят: покупатель увидит кнопку «Оплатить ещё раз».
+$oplata = [];
+if (($polya['Оплата'] ?? '') === 'Картой на сайте' && !empty($raschet['chek'])) {
+    require_once __DIR__ . '/zayavka-oplata.php';
+    $tb = tbankCfg($priv);
+    if ($tb) $oplata = oplataSozdat($tb, $cfg, $priv, $n, $raschet, (string)($polya['Почта для чека'] ?? '')) + ['k' => oplataKlyuch($priv, $n)];
+}
+
 // Дальше — копии. Заказ уже сохранён, поэтому даже если уведомление не дошло, он не потеряется.
 $sayt    = rtrim((string)($cfg['site_url'] ?? ''), '/');
 $ssylka  = $sayt . '/zayavki/#z' . $n;
@@ -86,6 +96,7 @@ $zhurnal = static function (string $t) use ($priv) {
 };
 $polnyTekst = "Новый заказ № $n\n$data\n";
 foreach ($polya as $k => $v) $polnyTekst .= ($k === 'Состав заказа' ? "\n$k:\n$v" : "\n$k: $v");
+if ($oplata) $polnyTekst .= isset($oplata['url']) ? "\n\n💳 Покупатель перешёл к оплате картой. Когда банк подтвердит оплату, придёт отдельное сообщение." : "\n\n⚠️ Страница оплаты картой не открылась. Покупателю предложено оплатить ещё раз; если не получится — позвоните ему.";
 
 // Письмо: заказ целиком. Отправитель — адрес на домене сайта, иначе письмо уйдёт в спам
 $komu = (string)($cfg['email_to'] ?? '');
@@ -117,4 +128,4 @@ if (!empty($cfg['max_token'])) {
     }
 }
 
-otvet(200, ['ok' => true, 'n' => $n]);
+otvet(200, ['ok' => true, 'n' => $n] + ($oplata ? (isset($oplata['url']) ? ['pay_url' => $oplata['url']] : ['pay_err' => 1, 'k' => $oplata['k']]) : []));

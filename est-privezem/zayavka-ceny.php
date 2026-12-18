@@ -25,7 +25,7 @@ function zakazRaschet(string $itemsJson, string $zona): array
     $hiddenCats = array_column(array_filter($cat['cats'] ?? [], fn($c) => !empty($c['hidden'])), 'id');
     $short = ['pcs' => 'шт', 'bunch' => 'пуч.', 'pack' => 'уп.'];
 
-    $lines = []; $sum = 0;
+    $lines = []; $sum = 0; $chek = [];
     foreach (array_slice($items, 0, 60) as $it) {
         $p = $byId[(string)($it['id'] ?? '')] ?? null;
         if (!$p || !empty($p['hidden']) || in_array($p['cat'] ?? '', $hiddenCats, true))
@@ -40,10 +40,12 @@ function zakazRaschet(string $itemsJson, string $zona): array
         $sum += $line;
         $qt = $kg ? str_replace('.', ',', (string)$q) . ' кг' : (int)$q . ' ' . ($short[$p['unit']] ?? 'шт');
         $lines[] = '• ' . $p['name'] . ' · ' . $qt . ' — ' . zakazRub($line);
+        $chek[] = ['name' => (string)$p['name'], 'price' => (int)$p['price'], 'q' => $q, 'kg' => $kg];  // для кассового чека при оплате картой
     }
     if ($sum < $dlv['min']) return ['err' => 'min', 'msg' => 'Минимальный заказ — от ' . zakazRub($dlv['min']) . ' за товары'];
     $zony = ['jub' => ['Юбилейный', $dlv['jub']], 'city' => ['Другой район Саратова', $dlv['city']]];
     [$zName, $zPrice] = $zony[$zona] ?? $zony['city'];
     $del = $sum >= $dlv['free'] ? 0 : $zPrice;
-    return ['sostav' => implode("\n", $lines), 'dostavka' => $zName . ', ' . ($del ? zakazRub($del) : 'бесплатно'), 'summa' => zakazRub($sum + $del)];
+    return ['sostav' => implode("\n", $lines), 'dostavka' => $zName . ', ' . ($del ? zakazRub($del) : 'бесплатно'), 'summa' => zakazRub($sum + $del),
+            'chek' => $chek, 'del' => (int)$del, 'itogo' => (int)($sum + $del)];
 }

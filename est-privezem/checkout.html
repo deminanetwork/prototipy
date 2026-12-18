@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=61">
+<link rel="stylesheet" href="css/style.css?v=62">
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -186,7 +186,10 @@ window.init = function () {
         if (!j || !j.ok) throw j;
         o.n = j.n;
         try { sessionStorage.setItem('ep_last', JSON.stringify(o)); } catch (x) {}
-        E.clear(); location.href = 'success.html?n=' + o.n;
+        /* 18.12.2026: оплата картой — переход на страницу Т-Банка; если банк не ответил, заказ всё равно принят */
+        E.clear();
+        if (j.pay_url) { location.href = j.pay_url; return; }
+        location.href = 'success.html?n=' + o.n + (j.pay_err ? '&pay=err&k=' + encodeURIComponent(j.k || '') : '');
       })
       .catch(function (j) {
         btns.forEach(function (b) { b.disabled = false; });

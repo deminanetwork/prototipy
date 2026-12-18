@@ -32,6 +32,20 @@ umask(0077);
 $stFile  = $priv . '/statusy.json';
 $statusy = is_readable($stFile) ? (json_decode((string)file_get_contents($stFile), true) ?: []) : [];
 $STATUS  = ['done' => 'Выполнен', 'cancel' => 'Отменён'];
+// 18.12.2026: оплата картой на сайте (Т-Банк) — статус из уведомлений банка
+require_once dirname(__DIR__) . '/zayavka-oplata.php';
+$oplaty = oplaty($priv);
+$OPL = static function (?array $o): array {
+    if (!$o) return ['', ''];
+    $t = !empty($o['test']) ? ' (тест)' : '';
+    return match ($o['status'] ?? '') {
+        'CONFIRMED' => ['pay-ok', 'Оплачен картой' . $t],
+        'REFUNDED' => ['pay-no', 'Деньги возвращены' . $t],
+        'PARTIAL_REFUNDED' => ['pay-wait', 'Частичный возврат' . $t],
+        'REJECTED', 'AUTH_FAIL', 'DEADLINE_EXPIRED', 'CANCELED', 'REVERSED', 'INIT_FAIL' => ['pay-no', 'Не оплачен' . $t],
+        default => ['pay-wait', 'Ждёт оплаты' . $t],
+    };
+};
 $token   = hash_hmac('sha256', 'statusy', (string)$_SESSION['csrf']);  // защита формы: отметку можно поставить только с этой страницы
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -100,7 +114,7 @@ if (isset($_GET['csv'])) {
     fputcsv($out, array_merge(['№', 'Дата', 'Статус', 'Сумма, ₽'], $kolonki), ';', '"', '');
     foreach ($vybor as $z) {
         $st = $statusy[(string)$z['n']] ?? '';
-        $row = [$z['n'], $z['data'], $STATUS[$st] ?? 'Новый', $summaZ($z)];
+        $row = [$z['n'], $z['data'], ($STATUS[$st] ?? 'Новый') . (($op = $OPL($oplaty[(string)$z['n']] ?? null)[1]) ? ', ' . $op : ''), $summaZ($z)];
         foreach ($kolonki as $k) $row[] = $z['polya'][$k] ?? '';
         fputcsv($out, $row, ';', '"', '');
     }
@@ -142,6 +156,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   .z-tag{font-size:12px;padding:3px 10px;border-radius:999px;background:#EDE6DA;color:var(--soft)}
   .z-tag.done{background:#DCEFE2;color:var(--ok)}
   .z-tag.cancel{background:#F6DEDA;color:var(--no)}
+  .z-tag.pay-ok{background:#DCEFE2;color:var(--ok)}.z-tag.pay-wait{background:#F7E7CF;color:#9A5B12}.z-tag.pay-no{background:#F6DEDA;color:var(--no)}
   .z-date{color:var(--soft);font-size:13px;margin-left:auto}
   dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
   dt{color:var(--soft)}
@@ -159,7 +174,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 </head>
 <body>
 <div class="wrap">
-  <p class="nav-k"><a href="../admin/">← Кабинет</a> · <?= $e((string)($kto['name'] ?? $kto['login'])) ?></p>
+  <p class="nav-k"><a href="../admin/">← Кабинет</a> · <a href="oplata.php">Оплата картой</a> · <?= $e((string)($kto['name'] ?? $kto['login'])) ?></p>
   <h1>Заказы с сайта</h1>
   <p class="sub"><?= $e($saytName) ?> · всего заказов: <?= count($zayavki) ?> · главная копия — на хостинге сайта в России</p>
   <div class="bar">
@@ -188,7 +203,8 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
     <div class="z-top">
       <span class="z-n">№ <?= (int)$z['n'] ?></span>
       <span class="z-tag <?= $e($st) ?>"><?= $e($STATUS[$st] ?? 'Новый') ?></span>
-      <span class="z-date"><?= $e($z['data']) ?></span>
+<?php [$opK, $opT] = $OPL($oplaty[(string)$z['n']] ?? null); if ($opT): ?>      <span class="z-tag <?= $opK ?>"><?= $e($opT) ?></span>
+<?php endif; ?>      <span class="z-date"><?= $e($z['data']) ?></span>
     </div>
     <dl>
 <?php foreach (($z['polya'] ?? []) as $k => $v): ?>
