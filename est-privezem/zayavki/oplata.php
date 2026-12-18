@@ -33,6 +33,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $pw = trim((string)($_POST['password'] ?? ''));
     if ($pw !== '') $novy['password'] = $pw;                       // пустое поле — пароль не меняем
     if (!empty($_POST['sbros_parolya'])) $novy['password'] = '';
+    // сменили терминал (например, тестовый на рабочий), а пароль не вставили — старый пароль к новому терминалу не подойдёт
+    $bezParolya = $novy['terminal'] !== $c['terminal'] && $pw === '';
+    if ($bezParolya) $novy['password'] = '';
     $novy['taxation']   = isset($TAX[$_POST['taxation'] ?? '']) ? $_POST['taxation'] : $c['taxation'];
     $novy['tax']        = isset($NDS[$_POST['tax'] ?? '']) ? $_POST['tax'] : $c['tax'];
     $novy['ffd']        = isset($FFD[$_POST['ffd'] ?? '']) ? $_POST['ffd'] : $c['ffd'];
@@ -41,10 +44,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     file_put_contents($priv . '/tbank.json', json_encode($novy, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
     chmod($priv . '/tbank.json', 0600);
     file_put_contents($priv . '/notify.log', date('Y-m-d H:i:s') . ' oplata nastroyki ' . ($novy['vklyucheno'] ? 'vkl' : 'vykl') . ' terminal ' . $novy['terminal'] . ' (' . ($kto['login'] ?? '') . ")\n", FILE_APPEND);
-    header('Location: oplata.php?ok=1', true, 303);
+    header('Location: oplata.php?ok=' . ($bezParolya ? 2 : 1), true, 303);
     exit;
 }
-if (isset($_GET['ok'])) $soobshenie = 'Сохранено.';
+if (isset($_GET['ok'])) $soobshenie = $_GET['ok'] === '2' ? 'Терминал сохранён, но для нового терминала нужен его пароль. Вставьте пароль, поставьте «Включить» и сохраните ещё раз. Пока пароля нет, оплата картой выключена.' : 'Сохранено.';
 
 $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 $sayt = saytAdres($cfg);
@@ -78,6 +81,7 @@ $opt = static function (array $spisok, string $tek) use ($e) {
   .state{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#EDE6DA;color:var(--soft)}
   .state.on{background:#DCEFE2;color:var(--ok)}.state.test{background:#F7E7CF;color:var(--warn)}
   .ok{background:#DCEFE2;color:var(--ok);padding:10px 14px;border-radius:12px;margin-bottom:16px}
+  .ok.warn{background:#F7E7CF;color:var(--warn)}
   code{background:#F1ECE2;padding:2px 6px;border-radius:6px;font-size:13.5px;overflow-wrap:anywhere}
 </style>
 </head>
@@ -88,7 +92,7 @@ $opt = static function (array $spisok, string $tek) use ($e) {
   <p class="sub">Т-Банк, интернет-эквайринг.
     <?php if ($c['vklyucheno'] && $c['terminal'] !== '' && $c['password'] !== ''): ?><span class="state <?= $test ? 'test' : 'on' ?>"><?= $test ? 'Включена · тестовый терминал' : 'Включена' ?></span>
     <?php else: ?><span class="state">Выключена — заказы с оплатой картой принимаются без перехода к банку</span><?php endif; ?></p>
-<?php if ($soobshenie): ?><div class="ok"><?= $e($soobshenie) ?></div><?php endif; ?>
+<?php if ($soobshenie): ?><div class="ok<?= ($_GET['ok'] ?? '') === '2' ? ' warn' : '' ?>"><?= $e($soobshenie) ?></div><?php endif; ?>
   <form method="post" autocomplete="off">
     <input type="hidden" name="t" value="<?= $e($token) ?>">
     <div class="card">
