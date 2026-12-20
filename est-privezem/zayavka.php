@@ -88,6 +88,14 @@ if (($polya['Оплата'] ?? '') === 'Картой на сайте' && !empty(
     if ($tb) $oplata = oplataSozdat($tb, $cfg, $priv, $n, $raschet, (string)($polya['Почта для чека'] ?? '')) + ['k' => oplataKlyuch($priv, $n)];
 }
 
+// 20.12.2026: оплата по QR при получении — код создаётся позже, на странице /zayavki/qr.php
+$qrVybran = ($polya['Оплата'] ?? '') === 'По QR-коду при получении';
+if ($qrVybran && !empty($raschet['chek'])) {
+    require_once __DIR__ . '/zayavka-oplata.php';
+    $tb = tbankCfg($priv);
+    if ($tb) qrOzhidaet($tb, $priv, $n, $raschet, (string)($polya['Почта для чека'] ?? ''));
+}
+
 // Дальше — копии. Заказ уже сохранён, поэтому даже если уведомление не дошло, он не потеряется.
 $sayt    = rtrim((string)($cfg['site_url'] ?? ''), '/');
 $ssylka  = $sayt . '/zayavki/#z' . $n;
@@ -97,6 +105,7 @@ $zhurnal = static function (string $t) use ($priv) {
 $polnyTekst = "Новый заказ № $n\n$data\n";
 foreach ($polya as $k => $v) $polnyTekst .= ($k === 'Состав заказа' ? "\n$k:\n$v" : "\n$k: $v");
 if ($oplata) $polnyTekst .= isset($oplata['url']) ? "\n\n💳 Покупатель перешёл к оплате онлайн. Когда банк подтвердит оплату, придёт отдельное сообщение." : "\n\n⚠️ Страница оплаты не открылась. Покупателю предложено оплатить ещё раз; если не получится — позвоните ему.";
+if ($qrVybran) $polnyTekst .= "\n\n📱 Оплата при получении. Открыть QR-код: $sayt/zayavki/qr.php?n=$n";
 
 // Письмо: заказ целиком. Отправитель — адрес на домене сайта, иначе письмо уйдёт в спам
 $komu = (string)($cfg['email_to'] ?? '');

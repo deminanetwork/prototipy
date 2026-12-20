@@ -53,6 +53,7 @@
         <h3 class="h3"><i>4</i>Оплата</h3>
         <div class="zone-pick">
           <label class="radio"><input type="radio" name="pay" value="online" checked><i class="ti ti-credit-card" style="font-size:24px;color:var(--terra)"></i><span class="r-main">Картой на&nbsp;сайте<small>Чек придёт на&nbsp;указанную почту</small></span></label>
+          <label class="radio"><input type="radio" name="pay" value="qr"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--terra)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M7 17v.01M17 7v.01M7 7v.01M14 14h3M20 14v.01M14 14v3M14 20h3M17 17h3M20 17v3"/></svg><span class="r-main">По&nbsp;QR-коду при&nbsp;получении<small>Наведёте камеру на&nbsp;код у&nbsp;курьера и&nbsp;оплатите в&nbsp;приложении банка. Чек придёт на&nbsp;указанную почту</small></span></label>
           <!-- 18.12.2026: «Картой курьеру» временно скрыт, пока владелец настраивает Pay to phone. Вернуть: убрать комментарий.
           <label class="radio"><input type="radio" name="pay" value="card"><i class="ti ti-device-mobile" style="font-size:24px;color:var(—terra)"></i><span class="r-main">Картой курьеру<small>Приложите карту или&nbsp;телефон к&nbsp;телефону курьера. Чек придёт на&nbsp;указанную почту</small></span></label>
           -->
@@ -172,7 +173,7 @@ window.init = function () {
       day: (day === 'today' ? 'Сегодня, ' + fmt(now) : 'Завтра, ' + fmt(tm)), slot: sl ? sl.nextElementSibling.firstChild.textContent : '',
       name: val('name'), phone: val('phone'), rname: other ? val('rname') : '', rphone: other ? val('rphone') : '', addr: addr, comment: val('comment'), email: pay === 'cash' ? '' : val('email') };
     /* 15.12.2026: заказ уходит на сервер (zayavka.php): сохраняется на хостинге, копии — в Max и на почту */
-    var PAYN = { online: 'Картой на сайте', card: 'Картой курьеру', cash: 'Наличными курьеру' }, c = E.cart();
+    var PAYN = { online: 'Картой на сайте', qr: 'По QR-коду при получении', card: 'Картой курьеру', cash: 'Наличными курьеру' }, c = E.cart();
     var fd = new FormData();
     [['name', o.name], ['phone', o.phone], ['poluchatel', o.rname], ['tel_poluchatelya', o.rphone], ['adres', o.addr],
      ['kogda', o.day + (o.slot ? ', ' + o.slot : '')], ['comment', o.comment], ['email', o.email], ['oplata', PAYN[pay]],

@@ -43,7 +43,7 @@ $log("zakaz $n $status " . (int)($d['Amount'] ?? 0));
 $rub = static fn(int $kop) => number_format($kop / 100, 0, '', "\u{00A0}") . "\u{00A0}₽";
 $test = str_ends_with($c['terminal'], 'DEMO') ? ' (тестовый терминал, деньги не списаны)' : '';
 if ($status === 'CONFIRMED' && !$uzheOplachen) {
-    maxVsem($cfg, $priv, "💳 Заказ № $n оплачен онлайн: " . $rub((int)$d['Amount']) . $test . "\nКассовый чек банк отправит покупателю на почту.");
+    maxVsem($cfg, $priv, "💳 Заказ № $n оплачен " . (($byl['vid'] ?? '') === 'qr' ? 'по QR-коду' : 'онлайн') . ': ' . $rub((int)$d['Amount']) . $test . "\nКассовый чек банк отправит покупателю на почту.");
 } elseif ($status === 'REFUNDED' || $status === 'PARTIAL_REFUNDED') {
     maxVsem($cfg, $priv, "↩️ По заказу № $n оформлен возврат" . ($status === 'PARTIAL_REFUNDED' ? ' части суммы' : '') . $test . '.');
 }

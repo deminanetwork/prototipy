@@ -121,12 +121,15 @@ if (!function_exists('tbankCfg')) {
 
     // Создать платёж в банке. Возвращает ['url' => ссылка на страницу оплаты] или ['err' => текст].
     // $init — сохранённые сумма и чек (при повторной попытке), иначе собираются из $raschet.
-    function oplataSozdat(array $c, array $cfg, string $priv, int $n, ?array $raschet, string $email): array
+    function oplataSozdat(array $c, array $cfg, string $priv, int $n, ?array $raschet, string $email, bool $qr = false): array
     {
         $prev = oplaty($priv)[(string)$n] ?? [];
         if ($raschet) { $summa = $raschet['itogo'] * 100; $chek = tbankChek($c, $raschet, $email); }
         else { $summa = (int)($prev['summa'] ?? 0); $chek = $prev['chek'] ?? null; }
         if ($summa <= 0 || !$chek) return ['err' => 'нет данных заказа'];
+        // Оплата по QR при получении — «полный расчёт» (товар уже передаём), на сайте — как выбрано в настройках
+        foreach ($chek['Items'] as &$it) $it['PaymentMethod'] = $qr ? 'full_payment' : $c['sposob'];
+        unset($it);
         $sayt = saytAdres($cfg);
         $order = $n . '-' . (new DateTime('now', new DateTimeZone('Europe/Saratov')))->format('ymdHis');
         $telo = ['Amount' => $summa, 'OrderId' => $order, 'Description' => 'Заказ № ' . $n . ' — ' . ($cfg['site_name'] ?? 'есть привезём'),
@@ -138,10 +141,69 @@ if (!function_exists('tbankCfg')) {
         $r = tbankZapros($c, $priv, 'Init', $telo);
         $ok = !empty($r['Success']) && !empty($r['PaymentURL']);
         oplataZapis($priv, $n, ['order' => $order, 'payment' => (string)($r['PaymentId'] ?? ''), 'summa' => $summa, 'chek' => $chek,
+            'vid' => $qr ? 'qr' : 'sayt',
             'status' => $ok ? 'NEW' : 'INIT_FAIL', 'url' => $ok ? (string)$r['PaymentURL'] : '', 'test' => str_ends_with((string)$c['terminal'], 'DEMO'),
             'vremya' => date('Y-m-d H:i:s')]);
         file_put_contents($priv . '/notify.log', date('Y-m-d H:i:s') . " oplata init zakaz $n " . ($ok ? 'ok' : 'FAIL ' . ($r['ErrorCode'] ?? '') . ' ' . mb_substr((string)($r['Message'] ?? '') . ' ' . ($r['Details'] ?? ''), 0, 200)) . "\n", FILE_APPEND);
         return $ok ? ['url' => (string)$r['PaymentURL']] : ['err' => (string)($r['Message'] ?? 'банк не ответил')];
+    }
+
+    // Покупатель выбрал «По QR-коду при получении»: запоминаем сумму и чек, платёж создадим, когда владелец откроет QR
+    function qrOzhidaet(array $c, string $priv, int $n, array $raschet, string $email): void
+    {
+        oplataZapis($priv, $n, ['summa' => $raschet['itogo'] * 100, 'chek' => tbankChek($c, $raschet, $email), 'status' => 'QR_WAIT',
+            'vid' => 'qr', 'test' => str_ends_with((string)$c['terminal'], 'DEMO'), 'vremya' => date('Y-m-d H:i:s')]);
+    }
+
+    // Прошла ли оплата: сначала по уведомлению банка, если его ещё нет — спрашиваем банк.
+    // Здесь ничего не записываем: отметку и сообщение в Max делает oplata-bank.php по уведомлению.
+    function qrOplachen(array $c, string $priv, int $n): bool
+    {
+        $o = oplaty($priv)[(string)$n] ?? [];
+        if (($o['status'] ?? '') === 'CONFIRMED') return true;
+        if (empty($o['payment'])) return false;
+        $r = tbankZapros($c, $priv, 'GetState', ['PaymentId' => $o['payment']]);
+        return !empty($r['Success']) && ($r['Status'] ?? '') === 'CONFIRMED';
+    }
+
+    // QR-код СБП на сумму заказа. Возвращает ['svg' => картинка], ['oplachen' => true] или ['err' => текст для владельца].
+    function qrSozdat(array $c, array $cfg, string $priv, int $n): array
+    {
+        // Одновременные открытия страницы не должны создать два платежа
+        $zamok = fopen($priv . '/qr.lock', 'c');
+        flock($zamok, LOCK_EX);
+        $o = oplaty($priv)[(string)$n] ?? [];
+        if (empty($o['summa']) || empty($o['chek'])) return ['err' => 'У этого заказа нет данных для кассового чека: он оформлен без оплаты через банк.'];
+        if (in_array($o['status'] ?? '', ['CONFIRMED'], true)) return ['oplachen' => true];
+        if (in_array($o['status'] ?? '', ['REFUNDED', 'PARTIAL_REFUNDED'], true)) return ['err' => 'По этому заказу уже был возврат денег. Новый код для него не создаём.'];
+        $gotov = false;
+        if (!empty($o['payment']) && ($o['status'] ?? '') !== 'INIT_FAIL') {
+            $s = tbankZapros($c, $priv, 'GetState', ['PaymentId' => $o['payment']]);
+            if (empty($s['Success'])) return ['err' => 'Банк не ответил на проверку прошлой оплаты. Подождите немного и попробуйте ещё раз.'];
+            $st = (string)($s['Status'] ?? '');
+            if ($st === 'CONFIRMED') return ['oplachen' => true];
+            if (in_array($st, ['AUTHORIZING', 'AUTHORIZED', 'CONFIRMING', '3DS_CHECKING', '3DS_CHECKED'], true))
+                return ['err' => 'Покупатель уже оплачивает этот заказ, банк проводит платёж. Подождите минуту и попробуйте ещё раз.'];
+            if (in_array($st, ['NEW', 'FORM_SHOWED'], true)) {
+                // Свежий QR показываем снова. Начатую оплату на сайте закрываем, чтобы покупатель не заплатил дважды
+                $gotov = ($o['vid'] ?? '') === 'qr' && time() - (int)strtotime((string)($o['vremya'] ?? '')) < 12 * 3600;
+                if (!$gotov) {
+                    $x = tbankZapros($c, $priv, 'Cancel', ['PaymentId' => $o['payment']]);
+                    if (empty($x['Success'])) return ['err' => 'Не получилось закрыть прошлую попытку оплаты. Подождите минуту и попробуйте ещё раз.'];
+                }
+            }
+        }
+        if (!$gotov) {
+            $r = oplataSozdat($c, $cfg, $priv, $n, null, '', true);
+            if (isset($r['err'])) return ['err' => 'Банк не создал платёж: ' . $r['err']];
+            $o = oplaty($priv)[(string)$n] ?? [];
+        }
+        $q = tbankZapros($c, $priv, 'GetQr', ['PaymentId' => $o['payment'], 'DataType' => 'IMAGE']);
+        $svg = (string)($q['Data'] ?? '');
+        if (!empty($q['Success']) && str_contains($svg, '<svg')) return ['svg' => $svg];
+        file_put_contents($priv . '/notify.log', date('Y-m-d H:i:s') . " qr zakaz $n FAIL " . ($q['ErrorCode'] ?? '') . ' ' . mb_substr((string)($q['Message'] ?? '') . ' ' . ($q['Details'] ?? ''), 0, 200) . "\n", FILE_APPEND);
+        if ((string)($q['ErrorCode'] ?? '') === '3001') return ['err' => 'В Т-Бизнесе не включена оплата по СБП для «Своей платёжной формы». Откройте «Приём оплаты» → настройки магазина → «Своя платёжная форма» и включите СБП.'];
+        return ['err' => 'Банк не прислал код: ' . ($q['Message'] ?? 'нет ответа')];
     }
 
     // Сообщение в Max всем получателям заказов (владелец, курьеры)

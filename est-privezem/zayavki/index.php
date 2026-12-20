@@ -39,7 +39,8 @@ $OPL = static function (?array $o): array {
     if (!$o) return ['', ''];
     $t = !empty($o['test']) ? ' (тест)' : '';
     return match ($o['status'] ?? '') {
-        'CONFIRMED' => ['pay-ok', 'Оплачен онлайн' . $t],
+        'CONFIRMED' => ['pay-ok', (($o['vid'] ?? '') === 'qr' ? 'Оплачен по QR' : 'Оплачен онлайн') . $t],
+        'QR_WAIT' => ['pay-wait', 'Оплата по QR при получении' . $t],
         'REFUNDED' => ['pay-no', 'Деньги возвращены' . $t],
         'PARTIAL_REFUNDED' => ['pay-wait', 'Частичный возврат' . $t],
         'REJECTED', 'AUTH_FAIL', 'DEADLINE_EXPIRED', 'CANCELED', 'REVERSED', 'INIT_FAIL' => ['pay-no', 'Не оплачен' . $t],
@@ -162,6 +163,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   dt{color:var(--soft)}
   dd{margin:0;overflow-wrap:anywhere}
   dd a{color:var(--akcent)}
+  .qr-btn{margin-top:16px;padding:12px 18px}
   .st{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
   .st button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
   .st button.on-done{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -169,7 +171,7 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   .nav-k{margin:0 0 10px;font-size:15px;color:var(--soft)}.nav-k a{color:inherit}
   .empty{background:var(--card);border-radius:16px;padding:28px;color:var(--soft)}
   @media(max-width:640px){.itog{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px;font-size:13px}.z-date{margin-left:0;width:100%}}
+  @media(max-width:560px){.qr-btn{display:block;text-align:center}dl{grid-template-columns:1fr;gap:0}dt{margin-top:8px;font-size:13px}.z-date{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -212,6 +214,10 @@ $e = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
       <dd><?php if ($k === 'Телефон' || $k === 'Телефон получателя'): ?><a href="tel:<?= $e(preg_replace('/[^\d+]/', '', $v)) ?>"><?= $e($v) ?></a><?php elseif ($k === 'Итого'): ?><b><?= $e($v) ?></b><?php else: ?><?= nl2br($e($v)) ?><?php endif; ?></dd>
 <?php endforeach; ?>
     </dl>
+<?php $op = $oplaty[(string)$z['n']] ?? null;
+  if ($st !== 'cancel' && !empty($op['chek']) && !in_array($op['status'] ?? '', ['CONFIRMED', 'REFUNDED', 'PARTIAL_REFUNDED'], true)): ?>
+    <a class="btn qr-btn" href="qr.php?n=<?= (int)$z['n'] ?>">Показать QR-код для оплаты</a>
+<?php endif; ?>
     <form class="st" method="post">
       <input type="hidden" name="n" value="<?= (int)$z['n'] ?>">
       <input type="hidden" name="t" value="<?= $e($token) ?>">

@@ -35,7 +35,7 @@ window.init = function () {
   var o = {}; try { o = JSON.parse(sessionStorage.getItem('ep_last') || '{}'); } catch (e) {}
   document.getElementById('num').textContent = '№ ' + (o.n || new URLSearchParams(location.search).get('n') || '1024');
   var E = EP, esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
-  var pay = { online: 'Картой на сайте', card: 'Картой курьеру при получении', cash: 'Наличными курьеру при получении' };
+  var pay = { online: 'Картой на сайте', qr: 'По QR-коду при получении', card: 'Картой курьеру при получении', cash: 'Наличными курьеру при получении' };
   /* 18.12.2026: возврат со страницы оплаты Т-Банка: pay=ok — оплачено, fail/err — не прошла (можно ещё раз), net — ссылка устарела */
   var q = new URLSearchParams(location.search), ps = q.get('pay'), pk = q.get('k'), pn = q.get('n') || o.n;
   var pb = document.getElementById('paybox'), tel = '<a href="' + E.PHONE_HREF + '">' + E.PHONE.replace(/ /g, '&nbsp;') + '</a>';
@@ -44,7 +44,7 @@ window.init = function () {
       (pk ? '<a class="btn btn-terra" href="oplata-snova.php?n=' + encodeURIComponent(pn) + '&k=' + encodeURIComponent(pk) + '">Оплатить ещё раз</a>' : ''); }
   else if (ps === 'net') { pb.className = 'paybox warn'; pb.innerHTML = '<b>Ссылка на оплату устарела</b>' + E.T('Заказ принят. Позвоните нам, и мы подскажем, как оплатить: ') + tel; }
   pb.hidden = !ps;
-  var payNote = { online: ps === 'ok' ? (o.email ? 'Оплачено. Чек придёт на ' + o.email : 'Оплачено. Чек придёт на почту') : (ps ? 'Не оплачено' : (o.email ? 'Чек придёт на ' + o.email + '. ' : '') + 'Мы позвоним, чтобы подтвердить оплату'), card: (o.email ? 'Чек придёт на ' + o.email : 'Чек придёт на указанную почту'), cash: 'Курьер выдаст бумажный чек' };
+  var payNote = { online: ps === 'ok' ? (o.email ? 'Оплачено. Чек придёт на ' + o.email : 'Оплачено. Чек придёт на почту') : (ps ? 'Не оплачено' : (o.email ? 'Чек придёт на ' + o.email + '. ' : '') + 'Мы позвоним, чтобы подтвердить оплату'), qr: 'Курьер покажет код, вы оплатите в приложении банка. ' + (o.email ? 'Чек придёт на ' + o.email : 'Чек придёт на почту'), card: (o.email ? 'Чек придёт на ' + o.email : 'Чек придёт на указанную почту'), cash: 'Курьер выдаст бумажный чек' };
   if (!o.total) return;
   document.getElementById('info').innerHTML = E.T('Проверьте, всё ли верно.') + '<br class="bd"> ' + E.T('Если есть вопросы, вы можете позвонить нам: ') + '<a href="' + E.PHONE_HREF + '">' + E.PHONE.replace(/ /g, '&nbsp;') + '</a>';
   function nw(t) { return '<span style="white-space:nowrap">' + esc(t) + '</span>'; }
