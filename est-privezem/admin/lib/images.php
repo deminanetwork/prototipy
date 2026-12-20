@@ -70,7 +70,10 @@ function upload_image(string $kind, array $file, string $hint = ''): array
     if (($file['size'] ?? 0) > 25 * 1024 * 1024) fail('Фото больше 25 МБ');
     $k = $kinds[$kind];
     $src = load_image($file['tmp_name']);
-    $name = ($hint !== '' ? slugify($hint) . '-' : '') . date('ymd') . '-' . bin2hex(random_bytes(3));
+    // 20.12.2026: имя без цифр даты и кода (было 261220-3062a5.jpg): такое фото Яндекс Браузер не загружал, похоже, принимал за рекламу
+    $bukvy = '';
+    for ($i = 0; $i < 6; $i++) $bukvy .= 'bcdfghkmnprstvz'[random_int(0, 14)];
+    $name = ($hint !== '' ? substr(slugify($hint), 0, 60) : 'tovar') . '-' . $bukvy;
     $base = trim($k['dir'], '/') . '/' . $name;
     $first = null;
     foreach ($k['outputs'] as $o) {

@@ -52,9 +52,10 @@
     [/^limon|^laim/, 'lemon'], [/^salat/, 'salad'], [/^zelen|^bazilik|^luk-zel|^ukrop|^petrushka|^kinza|^rukkola|^shpinat|^lavrovy/, 'plant-2'], [/^shampinony|^veshenka/, 'mushroom']];
   function icoOf(p) { for (var i = 0; i < ICO_ID.length; i++) if (ICO_ID[i][0].test(p.id)) return ICO_ID[i][1]; return ICO_CAT[p.cat] || 'basket'; }
   // Настоящие фото товаров: img/t/<id>.jpg (квадрат 800 px). У кого фото нет — значок-заглушка.
+  function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); } // кавычки в названии товара не ломают подпись к фото
   function pic(p, cls) {
-    if (p.photo) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="' + p.photo + '?v=4" alt="' + p.name + '" width="800" height="800" loading="lazy" decoding="async"></span>';
-    return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + p.name + '"><i class="ti ti-' + icoOf(p) + '"></i></span>';
+    if (p.photo) return '<span class="ph-ico ph-photo' + (cls ? ' ' + cls : '') + '"><img src="' + p.photo + '?v=4" alt="' + attr(p.name) + '" width="800" height="800" loading="lazy" decoding="async"></span>';
+    return '<span class="ph-ico ph-' + p.cat + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + attr(p.name) + '"><i class="ti ti-' + icoOf(p) + '"></i></span>';
   }
   function lineName(p, v) { return p.name + (v != null ? ', ' + p.variants[v].toLowerCase() : ''); }
 
