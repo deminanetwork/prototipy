@@ -81,6 +81,7 @@
     var start = q || (p.unit === 'kg' ? .5 : 1);
     setQty(k, (cart[k] || 0) + (cart[k] ? (p.unit === 'kg' ? .5 : 1) : start));
     toast('Добавили: ' + lineName(p, v) + ' — ' + fmtQty(p, cart[k]));
+    goal('v_korzinu');
     var c = document.querySelector('.cart-btn .cnt'); if (c) { c.classList.add('bump'); setTimeout(function () { c.classList.remove('bump'); }, 250); }
   }
   function inc(k, dir) { var p = parseKey(k).p, st = p.unit === 'kg' ? .5 : 1; setQty(k, (cart[k] || 0) + dir * st); }
@@ -200,9 +201,28 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 2500);
   }
 
+  /* ---------- 21.12.2026: Яндекс Метрика — цели и плашка про cookie ---------- */
+  var YM = 115245971;
+  function goal(name, params) { try { if (window.ym) ym(YM, 'reachGoal', name, params); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) goal('zvonok'); else if (/^https?:\/\/max\.ru\//.test(h)) goal('max');
+  });
+  function cookieNote() {
+    if (load('ep_cookie', 0)) return;
+    var d = document.createElement('div');
+    d.className = 'cookie'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Уведомление о cookie');
+    d.innerHTML = '<p>' + T('Сайт использует cookie и Яндекс Метрику, чтобы считать посещения и делать магазин удобнее.') + ' <a href="policy.html#metrika">Подробнее</a></p>' +
+      '<button type="button" class="btn btn-green">Понятно</button>';
+    d.querySelector('button').onclick = function () { save('ep_cookie', 1); d.classList.remove('show'); setTimeout(function () { d.remove(); }, 300); };
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('show'); }); });
+  }
+
   window.EP = { DLV: DLV, dlvText: dlvText, rubNb: rubNb, S: S, byId: byId, catName: catName, cart: function () { return cart; }, totals: totals, setQty: setQty, inc: inc, add: add, keyOf: keyOf, parseKey: parseKey,
     fmtQty: fmtQty, oneLbl: oneLbl, pic: pic, rub: rub, unitLbl: unitLbl, lineName: lineName, card: card, renderBuy: renderBuy, toast: toast, refresh: refresh, T: T, ZONES: ZONES, FREE_FROM: FREE_FROM,
-    zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: clearAll, remove: remove, PHONE: PHONE, PHONE_HREF: PHONE_HREF };
+    zone: function (z) { if (z) { zone = z; save('ep_zone', z); refresh(); } return zone; }, clear: clearAll, remove: remove, PHONE: PHONE, PHONE_HREF: PHONE_HREF, goal: goal };
 
   header(); footer();
   /* ---------- крестик в строке поиска: быстро стереть запрос ---------- */
@@ -217,5 +237,5 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () { fillDlv(); if (window.init) window.init(); searchClear(); refresh(); reveal(); });
+  document.addEventListener('DOMContentLoaded', function () { fillDlv(); if (window.init) window.init(); searchClear(); refresh(); reveal(); cookieNote(); });
 })();

@@ -7,7 +7,19 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=63">
+<link rel="stylesheet" href="css/style.css?v=70">
+<!-- Yandex.Metrika counter -->
+<script>
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115245971', 'ym');
+    ym(115245971, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115245971" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body data-page="cart">
 <main class="wrap">
@@ -20,28 +32,28 @@
       <fieldset class="fs" style="border:0">
         <h3 class="h3"><i>1</i>Получатель</h3>
         <div class="f2">
-          <div class="fld"><label for="name">Имя<span class="req" aria-hidden="true">*</span></label><input id="name" autocomplete="name" placeholder="Имя" required><span class="em">Напишите имя, чтобы&nbsp;курьер знал, кого спросить</span></div>
-          <div class="fld"><label for="phone">Телефон<span class="req" aria-hidden="true">*</span></label><input id="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><span class="em">Нужен номер, чтобы&nbsp;курьер мог связаться</span></div>
+          <div class="fld"><label for="name">Имя<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="name" autocomplete="name" placeholder="Имя" required><span class="em">Напишите имя, чтобы&nbsp;курьер знал, кого спросить</span></div>
+          <div class="fld"><label for="phone">Телефон<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><span class="em">Нужен номер, чтобы&nbsp;курьер мог связаться</span></div>
         </div>
         <label class="check"><input type="checkbox" id="other"><span>Заказываю для&nbsp;другого человека, например для&nbsp;родителей</span></label>
         <div class="f2" id="otherBox" hidden>
-          <div class="fld"><label for="rname">Имя получателя<span class="req" aria-hidden="true">*</span></label><input id="rname" aria-required="true" placeholder="Мария Ивановна"><span class="em">Напишите имя получателя, чтобы&nbsp;курьер знал, кому&nbsp;отдать заказ</span></div>
-          <div class="fld"><label for="rphone">Телефон получателя<span class="req" aria-hidden="true">*</span></label><input id="rphone" aria-required="true" type="tel" placeholder="+7 (___) ___-__-__"><span class="em">Нужен номер получателя: курьер позвонит ему перед&nbsp;приездом</span></div>
+          <div class="fld"><label for="rname">Имя получателя<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="rname" aria-required="true" placeholder="Мария Ивановна"><span class="em">Напишите имя получателя, чтобы&nbsp;курьер знал, кому&nbsp;отдать заказ</span></div>
+          <div class="fld"><label for="rphone">Телефон получателя<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="rphone" aria-required="true" type="tel" placeholder="+7 (___) ___-__-__"><span class="em">Нужен номер получателя: курьер позвонит ему перед&nbsp;приездом</span></div>
         </div>
       </fieldset>
       <fieldset class="fs" style="border:0">
         <h3 class="h3"><i>2</i>Адрес</h3>
         <div class="zone-pick f2" role="radiogroup" aria-label="Район" id="zones"></div>
-        <div class="fld"><label for="street">Улица и&nbsp;дом<span class="req" aria-hidden="true">*</span></label><input id="street" aria-required="true" autocomplete="street-address" placeholder="Например, ул. Чапаева, 12" required><span class="em">Укажите улицу и&nbsp;номер дома</span></div>
+        <div class="fld"><label for="street">Улица и&nbsp;дом<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="street" aria-required="true" autocomplete="street-address" placeholder="Например, ул. Чапаева, 12" required><span class="em">Укажите улицу и&nbsp;номер дома</span></div>
         <!-- 15.12.2026: квартира обязательна; для частного дома — галочка, которая прячет квартиру, подъезд, этаж и домофон -->
         <div class="f4" id="flatBox">
-          <div class="fld"><label for="flat">Квартира<span class="req" aria-hidden="true">*</span></label><input id="flat" aria-required="true" inputmode="numeric"><span class="em">Укажите квартиру</span></div>
-          <div class="fld"><label for="ent">Подъезд</label><input id="ent" inputmode="numeric"></div>
-          <div class="fld"><label for="floor">Этаж</label><input id="floor" inputmode="numeric"></div>
-          <div class="fld"><label for="code">Домофон</label><input id="code"></div>
+          <div class="fld"><label for="flat">Квартира<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="flat" aria-required="true" inputmode="numeric"><span class="em">Укажите квартиру</span></div>
+          <div class="fld"><label for="ent">Подъезд</label><input class="ym-disable-keys ym-hide-content" id="ent" inputmode="numeric"></div>
+          <div class="fld"><label for="floor">Этаж</label><input class="ym-disable-keys ym-hide-content" id="floor" inputmode="numeric"></div>
+          <div class="fld"><label for="code">Домофон</label><input class="ym-disable-keys ym-hide-content" id="code"></div>
         </div>
         <label class="check"><input type="checkbox" id="house"><span>Частный дом, квартиры нет</span></label>
-        <div class="fld"><label for="comment">Комментарий курьеру</label><textarea id="comment" placeholder="Например: позвоните за 10 минут, лифт не работает"></textarea></div>
+        <div class="fld"><label for="comment">Комментарий курьеру</label><textarea class="ym-disable-keys ym-hide-content" id="comment" placeholder="Например: позвоните за 10 минут, лифт не работает"></textarea></div>
       </fieldset>
       <fieldset class="fs" style="border:0">
         <h3 class="h3"><i>3</i>Когда&nbsp;привезти</h3>
@@ -63,7 +75,7 @@
           <p class="pay-soon">Возможность оплачивать другими способами появится в&nbsp;ближайшее время</p>
         </div>
         <!-- 15.12.2026: почта для чека — в блоке оплаты, появляется при оплате картой на сайте и курьеру -->
-        <div class="fld" id="emailBox"><label for="email">Почта для&nbsp;чека<span class="req" aria-hidden="true">*</span></label><input id="email" aria-required="true" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru"><span class="em">Укажите почту, на&nbsp;неё придёт чек об&nbsp;оплате</span></div>
+        <div class="fld" id="emailBox"><label for="email">Почта для&nbsp;чека<span class="req" aria-hidden="true">*</span></label><input class="ym-disable-keys ym-hide-content" id="email" aria-required="true" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.ru"><span class="em">Укажите почту, на&nbsp;неё придёт чек об&nbsp;оплате</span></div>
         <!-- 15.12.2026: две отдельные галочки — оферта и согласие на обработку ПД (152-ФЗ: согласие отдельно от других условий) -->
         <label class="check" id="agreeBox"><input type="checkbox" id="agree"><span>Соглашаюсь с&nbsp;условиями <a href="oferta.html" target="_blank">публичной оферты</a><span class="req" aria-hidden="true">*</span></span></label>
         <span class="em" id="agreeErr" style="color:#C0392B;font-size:13.5px" hidden>Чтобы&nbsp;оформить заказ, нужно согласиться с&nbsp;офертой</span>
@@ -81,7 +93,7 @@
 <script src="js/typo.js"></script>
 <script src="js/data.php"></script>
 <script>window.SHOP || document.write('<script src="js/data.js"><\/script>')</script>
-<script src="js/app.js?v=39"></script>
+<script src="js/app.js?v=40"></script>
 <script>
 window.init = function () {
   var E = EP;
